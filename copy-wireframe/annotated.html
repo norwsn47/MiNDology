@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiNDology copy wireframe (draft for copy review)</title>
+<style>
+  :root { --ink:#111; --mid:#555; --line:#bbb; --soft:#f3f3f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.55; font-size:17px; background:#fff; }
+  .review-bar { position:sticky; top:0; z-index:10; background:#222; color:#fff; font-size:13px; padding:8px 16px; display:flex; gap:20px; flex-wrap:wrap; align-items:center; }
+  .review-bar label { cursor:pointer; }
+  .review-bar .count { margin-left:auto; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  header.site { border-bottom:1px solid var(--line); padding:14px 0; }
+  .logo { font-weight:700; font-size:20px; }
+  nav ul { list-style:none; padding:0; margin:8px 0 0; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:15px; }
+  nav a { color:var(--ink); }
+  nav a.current { font-weight:700; text-decoration:none; }
+  main { padding:8px 0 40px; }
+  .page { display:none; }
+  .page.active { display:block; }
+  .block { border:1px solid var(--line); padding:24px; margin:20px 0; }
+  .block.extra { border-style:dashed; border-width:2px; }
+  .label { font:12px/1.4 ui-monospace,Menlo,monospace; color:var(--mid); margin:-8px 0 14px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.45rem; line-height:1.25; margin:0 0 12px; }
+  h3 { font-size:1.12rem; margin:18px 0 6px; }
+  p { margin:0 0 12px; }
+  .lead { font-size:1.2rem; }
+  .btn { display:inline-block; border:2px solid var(--ink); padding:7px 16px; color:var(--ink); text-decoration:none; font-weight:600; margin:6px 8px 6px 0; }
+  .textlink { color:var(--ink); font-weight:600; }
+  .missing { border:1px dashed #999; background:var(--soft); color:var(--mid); font-style:italic; padding:6px 12px; margin:10px 0; font-size:15px; }
+  .note { background:#fff6c7; border-left:4px solid #d4b400; font-size:14px; padding:8px 12px; margin:12px 0; }
+  .note::before { content:"Review note: "; font-weight:700; }
+  .pending { background:#e6e6e6; border-bottom:2px dotted #444; }
+  .img { border:1px solid var(--line); background:repeating-linear-gradient(45deg,#fafafa 0 10px,#efefef 10px 20px); min-height:140px; display:flex; align-items:center; justify-content:center; color:var(--mid); font-size:14px; padding:12px; text-align:center; margin:12px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:12px 0; }
+  .card { border:1px solid var(--line); padding:16px; }
+  .card h3 { margin-top:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; margin:12px 0; }
+  .chips li { border:1px solid var(--line); padding:6px 10px; font-size:15px; }
+  blockquote { margin:12px 0; padding-left:16px; border-left:3px solid var(--ink); font-size:1.15rem; }
+  .attrib { font-size:15px; color:var(--mid); }
+  .split { display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:start; }
+  @media (max-width:640px) { .split { grid-template-columns:1fr; } }
+  form .field { margin:0 0 12px; }
+  form label.f { display:block; font-weight:600; font-size:15px; }
+  form input[type=text], form input[type=email], form input[type=tel], form select, form textarea { width:100%; padding:8px; border:1px solid #888; font:inherit; }
+  footer.site { border-top:1px solid var(--line); padding:20px 0 40px; font-size:15px; }
+  body.hide-notes .note { display:none; }
+  body.hide-labels .label { display:none; }
+  .intro-banner { background:var(--soft); padding:12px 16px; font-size:14px; margin-top:16px; }
+</style>
+</head>
+<body>
+
+<div class="review-bar">
+  <strong>Copy review wireframe</strong>
+  <label><input type="checkbox" id="t-notes" checked> Review notes</label>
+  <label><input type="checkbox" id="t-labels" checked> Block labels</label>
+  <span class="count" id="wordcount"></span>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">MiNDology™</div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#organisations">For Organisations</a></li>
+        <li><a href="#coaching">Coaching</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#media">Media and Speaking</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#products">Product pages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="intro-banner note-free">
+  Low-fidelity wireframe for reviewing copy only. Visual design is separate. Structure follows <code>mindology-information-architecture.md</code> (3 Dec 2026). Copy comes from the Home page deck copy and the copy guide samples, as labelled on each block. Grey dashed boxes are copy that does not exist yet. Dashed-border blocks are in the copy but not in the IA. <span class="pending">Shaded, dotted text</span> is pending clearance.
+</div>
+
+<!-- ===================== HOME ===================== -->
+<section class="page" id="page-home" data-budget="700" data-name="Home">
+
+  <div class="block">
+    <div class="label">Home · Block 1 · Hero · Copy: Home deck, slide 18</div>
+    <h1>The Successful Outsider®</h1>
+    <p class="lead">We work with people who think differently, and we show them how to stop fitting in and finally belong.</p>
+    <p>Some of the most capable people spend years adapting to fit. It can work well, but it takes a lot of energy, and it can leave people feeling they never quite get to be themselves. MiNDology helps people see themselves clearly enough to believe in who they already are, and to use the way they think, on purpose, as their advantage.</p>
+    <a class="btn" href="#contact">Book a call</a>
+    <div class="img">[missing copy: hero image or visual direction]</div>
+    <div class="note">The hero line is open in the brief and the IA (decision 15). The copy guide treats it as locked.</div>
+    <div class="note">The IA labels this CTA "Book time". The deck and copy guide say "Book a call". Pick one.</div>
+    <div class="note">The last body sentence is 26 words, over the copy guide's 25-word ceiling.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 2 · Credibility line · Copy: Home deck, slide 19</div>
+    <p>Trusted by a global Fortune 500 company and a leading media organisation. Coach on <span class="pending" title="Pending clearance">FourthRev's Career Accelerator programmes</span>.</p>
+    <ul class="chips">
+      <li>ICF Professional Certified Coach (PCC)</li>
+      <li>ADHD Life Coach</li>
+      <li>Over 300 clients</li>
+      <li>Understanding Autism [level to confirm]</li>
+      <li>Master NLP Practitioner</li>
+      <li>Certified Hypnotherapist</li>
+    </ul>
+    <p>Qualified to see you clearly. Fully insured and DBS checked.</p>
+    <div class="missing">[confirm wording of the assurance line]</div>
+    <div class="missing">[missing copy: average client rating line and its source, if used]</div>
+    <div class="missing">[missing copy: background line (former employer, seniority), which the IA lists in this block]</div>
+    <div class="note">The IA says client names are excluded and only anonymised references used. FourthRev is named here, pending clearance.</div>
+    <div class="note">Track-record figure is open in the IA: "over 300 clients" here, "1250+ sessions" in the IA's Home note, "250+" on About. The copy guide calls "over 300" confirmed.</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Home · Not in IA · Problem · Copy: Home deck, slides 20 and 21</div>
+    <h2>Why it takes so much effort</h2>
+    <div class="split">
+      <div class="img">[Photo of Michelle]</div>
+      <div>
+        <blockquote>"For years I quietly asked myself, 'Is it just me?' It never was, and it isn't for you either."</blockquote>
+        <p class="attrib">Michelle Judd, The MiNDologist™</p>
+      </div>
+    </div>
+    <p>Bright people often find work takes more effort than it should. The effort comes from adapting to workplaces that are set up around one way of thinking, with little room for doing things differently. They read the room, adjust and keep it together. It mostly works, and it is tiring.</p>
+    <p>None of it means something is wrong. When you understand how your mind actually works, the thing you thought was a problem turns out to be an advantage. We show you how.</p>
+    <a class="btn" href="#contact">Book a call</a>
+    <div class="note">Not in the IA Home blocks. Add it to the IA or remove it.</div>
+    <div class="note">Michelle to confirm the quote is in her words.</div>
+    <div class="note">The second sentence differs from the copy guide, which says "...adapting to work that is set up around one way of thinking, not from how they think."</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 3 · Who it is for · Copy: Home deck, slide 22</div>
+    <h2>Who this is for</h2>
+    <p>MiNDology was developed with neurodivergence in mind, and it works for anyone who has always felt like an outsider. You do not need a diagnosis or a label.</p>
+    <ul>
+      <li>ADHD, autism and dyslexia, and other neurodivergent minds.</li>
+      <li>For neurodivergent professionals, and for the colleagues and friends alongside them.</li>
+    </ul>
+    <h3>How can we help?</h3>
+    <p>Whether you are looking for yourself or for the people you work with, a call is the easiest place to start.</p>
+    <a class="btn" href="#contact">Book a call</a>
+    <div class="note">The IA asks for a question headline for this block. The question ("How can we help?") is the second heading here, not the first.</div>
+    <div class="note">Third "Book a call" on the page so far.</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Home · Not in IA · What we offer · Copy: Home deck, slide 23</div>
+    <h2>What we offer</h2>
+    <ul>
+      <li>Clarity about how your mind works, and why.</li>
+      <li>Confidence that holds under pressure.</li>
+      <li>A way of working that fits the way you think.</li>
+    </ul>
+    <p>However you come to us, the path is the same.</p>
+    <div class="note">Not in the IA. The heading says "offer" but the list is outcomes, and the real offers follow in the next block. "The path is the same" also repeats in the method block.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 4 · Offers · Copy: Home deck, slides 24 and 25 (four cards)</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Neurodivergent Coaching</h3>
+        <p>One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+        <a class="btn" href="#contact">Book a call</a>
+      </div>
+      <div class="card">
+        <h3>For Organisations</h3>
+        <p>Neuroinclusion workshops and programmes for managers, colleagues and teams, so that neurodivergent people can do their best work, and stay.</p>
+        <a class="btn" href="#organisations">See how we work with organisations</a>
+      </div>
+      <div class="card">
+        <h3>Media and Speaking</h3>
+        <p>Keynotes and talks on thinking differently, from a coach who has lived it.</p>
+        <a class="btn" href="#media">Book a keynote</a>
+      </div>
+      <div class="card">
+        <h3>The Successful Outsider®, the book</h3>
+        <p>A book about thinking differently, from a coach who has lived it. For anyone who has ever wondered whether it is just them. Coming soon.</p>
+        <a class="btn" href="#">Join the list to hear first</a>
+      </div>
+    </div>
+    <div class="note">Offer count is open: three in the brief, six in the IA, four in the deck. The IA's six are shown below with no copy yet.</div>
+    <div class="note">The IA links the individual card to the coaching page ("Go to the coaching page"). Here it goes to "Book a call".</div>
+
+    <h3>IA structure: six offers (3 × 2 grid)</h3>
+    <div class="grid">
+      <div class="card"><h3>Buddy programme for teams</h3><div class="missing">[missing copy: short description and link]</div></div>
+      <div class="card"><h3>Workshops</h3><div class="missing">[missing copy: short description and link]</div></div>
+      <div class="card"><h3>Keynote and speaking</h3><div class="missing">[missing copy: short description and link]</div></div>
+      <div class="card"><h3>Employer-sponsored individual coaching</h3><div class="missing">[missing copy: short description and link]</div></div>
+      <div class="card"><h3>Leadership and training for organisations</h3><div class="missing">[missing copy: short description and link]</div></div>
+      <div class="card"><h3>Private one-to-one coaching</h3><div class="missing">[missing copy: short description; links to the coaching page]</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 5 · Method summary · Copy: Home deck, slide 26</div>
+    <h2>How the change happens</h2>
+    <p>The path is the same whether it is walked alone or with a team.</p>
+    <ul>
+      <li><strong>See.</strong> Notice the patterns, strengths and stories that have shaped how you see yourself.</li>
+      <li><strong>Clarify.</strong> Find the language and structure for how your mind works.</li>
+      <li><strong>Believe.</strong> Build self-trust that holds under pressure.</li>
+      <li><strong>Become.</strong> Turn it into how you show up, every day.</li>
+    </ul>
+    <a class="textlink" href="#method">Explore the method</a>
+    <div class="missing">[missing copy: testimonial embedded in this section (the IA places testimonials here)]</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Home · Not in IA · Organisations panel · Copy: Home deck, slide 27</div>
+    <h2>The Successful Outsider® at Work</h2>
+    <p>Neuroinclusion workshops and programmes for professional services and consulting teams. Built around neurodivergent talent, and designed to help everyone.</p>
+    <ul>
+      <li>Managers who can have better conversations about how people work best.</li>
+      <li>Neurodivergent colleagues who contribute fully, and stay.</li>
+      <li>Fewer people quietly burning out.</li>
+    </ul>
+    <div class="missing">[missing copy: one outcome figure or named client result]</div>
+    <a class="btn" href="#contact">Talk to us about your team</a>
+    <div class="note">Not in the IA. It overlaps the For Organisations card above. The outcome bullets are claims, and the copy guide asks for evidence in the proof slot.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 6 · Founder story · Copy: Home deck, slide 28</div>
+    <div class="split">
+      <div class="img">[Photo of Michelle]</div>
+      <div>
+        <h2>Michelle Judd</h2>
+        <p><em>The MiNDologist™, transformational coach, speaker and author.</em></p>
+        <p>Michelle spent eighteen years at <span class="pending" title="Named reference: to confirm">Accenture</span>, rising to Managing Director in high-pressure, client-facing roles. She was diagnosed with AuDHD late, while raising four neurodivergent sons, and left in 2024 to found MiNDology.</p>
+        <blockquote>"I call myself The MiNDologist because I stood back, saw the pattern and built the method."</blockquote>
+        <a class="btn" href="#about">Read Michelle's story</a>
+      </div>
+    </div>
+    <div class="note">Accenture title is unconfirmed: the brief says Director, this bio says Managing Director. Whether the former employer can be named is open (IA decision 10).</div>
+    <div class="note">The IA CTA map labels this link "Learn more". The copy guide's rule on descriptive links favours "Read Michelle's story".</div>
+
+    <h3>Other work</h3>
+    <p><strong>I'm Not Broken, I'm Unique</strong></p>
+    <p>A song from Michelle for anyone who has ever felt out of step. Listen to the preview, then hear the full track.</p>
+    <a class="btn" href="#">Download</a> <a class="btn" href="#">Buy the full song</a>
+    <div class="missing">[missing copy: podcast appearances (IA lists them here)]</div>
+    <div class="note">Gated or sold? The brief gates the full track behind an email capture; the live site sells it. The IA puts the song on About, and the deck puts it on Home. Song title is TBC in the IA.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 7 · Testimonials · Copy: Home deck, slide 29</div>
+    <h2>Words from people who felt seen</h2>
+    <div class="missing">[missing copy: headline figures, if used. Proposed in the IA, to confirm: 96% would recommend; 80% rated workshops 4 or 5 stars; 5.0 average rating]</div>
+    <div class="grid">
+      <div class="card"><div class="missing">[missing copy: quote card 1, for HR and I&amp;D buyers]</div></div>
+      <div class="card"><div class="missing">[missing copy: quote card 2]</div></div>
+      <div class="card"><div class="missing">[missing copy: quote card 3]</div></div>
+    </div>
+    <a class="btn" href="#testimonials">Read more client stories</a>
+    <div class="note">Figures only where they link to a source. The copy guide suggests "I felt so very seen." (Data Scientist, Professional Services) as a candidate. There is no buyer quote yet.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Home · Block 8 · Next step · Copy: none</div>
+    <div class="missing">[missing copy: closing line]</div>
+    <a class="btn" href="#contact">Email her</a>
+    <div class="note">"Email her" is pending in the IA. It is a fourth closing action label on the page (after Book a call, Talk to us about your team and Book a keynote).</div>
+  </div>
+</section>
+
+<!-- ===================== ORGANISATIONS ===================== -->
+<section class="page" id="page-organisations" data-budget="900" data-name="For Organisations">
+
+  <div class="block">
+    <div class="label">For Organisations · Block 1 · Hero · Copy: copy guide sample 4 (illustrative, not final)</div>
+    <h1>The Successful Outsider® at Work</h1>
+    <p class="lead">Neuroinclusion workshops and programmes for professional services and consulting teams. Built around neurodivergent talent, and designed to help everyone.</p>
+    <p>Your people are bright, client-facing and under pressure. Some think differently, and many have learned to hide it. That costs you energy, engagement and, over time, talent.</p>
+    <p>We help HR, People, EDI and L&amp;D teams change that. Our workshops and programmes give managers and colleagues the language and confidence to work well with difference.</p>
+    <a class="btn" href="#contact">Start a conversation</a>
+    <div class="note">CTA conflict: the IA says "Start a conversation"; the copy guide and the Home panel say "Talk to us about your team".</div>
+    <div class="note">The IA asks the headline to say what the organisation gets and for whom. This heading is the offer name.</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">For Organisations · Not in IA · What changes · Copy: copy guide sample 4</div>
+    <h2>What changes for your organisation</h2>
+    <ul>
+      <li>Managers who can have better conversations about how people work best.</li>
+      <li>Neurodivergent colleagues who contribute fully, and stay.</li>
+      <li>Fewer people quietly burning out.</li>
+    </ul>
+    <div class="missing">[missing copy: proof, one outcome figure or named client result]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">For Organisations · Block 2 · Statistics strip · Copy: none</div>
+    <div class="grid">
+      <div class="card"><div class="missing">[number, label and source TBC]</div></div>
+      <div class="card"><div class="missing">[number, label and source TBC]</div></div>
+      <div class="card"><div class="missing">[number, label and source TBC]</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">For Organisations · Block 3 · Client logos · Copy: none (logos only)</div>
+    <div class="grid">
+      <div class="img">[Client logo, placeholder until cleared]</div>
+      <div class="img">[Client logo, placeholder until cleared]</div>
+      <div class="img">[Client logo, placeholder until cleared]</div>
+    </div>
+    <div class="note">Logos only, no client names in text.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">For Organisations · Block 4 · Themes · Copy: titles from IA, descriptions missing</div>
+    <div class="missing">[missing copy: section heading and intro]</div>
+    <div class="grid">
+      <div class="card"><h3>Clarity, structure and communication</h3><div class="missing">[one-line description]</div></div>
+      <div class="card"><h3>Flexible working, energy and environment</h3><div class="missing">[one-line description]</div></div>
+      <div class="card"><h3>Wellbeing and psychological safety</h3><div class="missing">[one-line description]</div></div>
+      <div class="card"><h3>Neurodiversity awareness and universal design</h3><div class="missing">[one-line description]</div></div>
+      <div class="card"><h3>Autonomy and strength-based working</h3><div class="missing">[one-line description]</div></div>
+      <div class="card"><h3>Leadership, culture and systems</h3><div class="missing">[one-line description]</div></div>
+    </div>
+    <div class="note">The Mirror Principle sits only on the Workshops card in the canvas. Confirm where it goes.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">For Organisations · Block 5 · How to work together · Formats from IA, descriptions from copy guide where they match</div>
+    <h2>Three ways to work with us</h2>
+    <div class="grid">
+      <div class="card"><h3>Workshops</h3><p>Single sessions on awareness, confidence and better conversations.</p><div class="missing">[8-part and 4-part series: detail TBC]</div></div>
+      <div class="card"><h3>Buddy, mentor and training programmes</h3><div class="missing">[missing copy. The copy guide's nearest is "Programmes: structured series for teams that want lasting culture change."]</div></div>
+      <div class="card"><h3>Employer-sponsored coaching</h3><div class="missing">[missing copy: format TBC]</div></div>
+      <div class="card"><h3>Leadership support</h3><p>Guidance for leaders on difference, energy and performance.</p></div>
+      <div class="card"><h3>Keynote and speaking</h3><div class="missing">[missing copy; links to Media and Speaking]</div></div>
+      <div class="card"><h3>Not sure yet?</h3><div class="missing">[missing copy: talk it through first]</div></div>
+    </div>
+    <a class="btn" href="#contact">Contact me to discuss further</a>
+    <div class="missing">[Download a one-page summary to share with your leadership team. To be created.]</div>
+    <div class="note">The heading says three ways, but the IA lists six formats. The copy guide's three tiers (Workshops, Programmes, Leadership Support) do not match the IA list or the Home card names ("Buddy programme", "Leadership and training").</div>
+    <div class="note">"Contact me" is in the "I" voice on a "we" page, and is the third CTA label for the same destination on this page.</div>
+  </div>
+</section>
+
+<!-- ===================== COACHING ===================== -->
+<section class="page" id="page-coaching" data-budget="900" data-name="Coaching">
+
+  <div class="block">
+    <div class="label">Coaching · Block 1 · Hero · Copy: copy guide sample 4 and Home card</div>
+    <h1>Neurodivergent Coaching</h1>
+    <p class="lead">One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+    <a class="btn" href="#contact">Book a free consultation</a>
+    <div class="note">The IA label "Book a free consultation" breaks the copy guide's house rule: never say "free" for the call. The copy guide uses "Book a call".</div>
+    <div class="note">Page name differs: the IA says "For Individuals (Coaching)", the copy guide says "Neurodivergent Coaching".</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Coaching · Not in IA · Problem and turn · Copy: copy guide rewrite for this page</div>
+    <p>You may be carrying more than anyone can see: the effort of keeping it together, and a quiet worry that you will be found out. None of it means something is wrong with you.</p>
+  </div>
+
+  <div class="block">
+    <div class="label">Coaching · Block 2 · Who it is for · Intro from copy guide; list wording from IA (placeholder)</div>
+    <div class="missing">[missing copy: section heading]</div>
+    <p>We work with ADHD, autistic and dyslexic professionals, and with other neurodivergent minds. Many people we work with have never had a label, or are navigating stress, imposter syndrome and overwhelm. You do not need a diagnosis.</p>
+    <h3>At work</h3>
+    <ul>
+      <li>Executive coaching for senior leaders</li>
+      <li>Career coaching at a career crossroads</li>
+      <li>Neurodiversity success, diagnosed or self-identifying</li>
+      <li>Access to Work: where eligible, a funded route for neurodivergent professionals in employment</li>
+    </ul>
+    <h3>Beyond work</h3>
+    <ul>
+      <li>Hypnotherapy for confidence, calm, habits, anxiety, phobias and emotional patterns</li>
+      <li>NLP support for old beliefs and internal language</li>
+    </ul>
+    <div class="note">List items are IA placeholder wording, not final copy. Whether hypnotherapy and NLP are products or methods is open (IA decision 6). "Anxiety, phobias" may need the health claims review.</div>
+
+    <h3>What changes</h3>
+    <ul>
+      <li>You trust your own judgement, instead of outsourcing it to the room.</li>
+      <li>The overthinking quietens, because you understand what your mind is doing and why.</li>
+      <li>Your difference stops being the thing you manage and becomes the thing you lead with.</li>
+    </ul>
+    <div class="missing">[missing copy: note on sponsored coaching for buyers, placed below the booking block]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Coaching · Block 3 · Method · Copy: shared method block</div>
+    <ul>
+      <li><strong>See.</strong> Notice the patterns, strengths and stories that have shaped how you see yourself.</li>
+      <li><strong>Clarify.</strong> Find the language and structure for how your mind works.</li>
+      <li><strong>Believe.</strong> Build self-trust that holds under pressure.</li>
+      <li><strong>Become.</strong> Turn it into how you show up, every day.</li>
+    </ul>
+    <div class="missing">[missing copy: section heading]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Coaching · Block 4 · Session formats · Copy: IA wording and copy guide sample 4</div>
+    <div class="missing">[missing copy: section heading]</div>
+    <p><strong>What is involved.</strong> We work together one to one through See, Clarify, Believe, Become.</p>
+    <ul>
+      <li>Coaching session: 60 minutes</li>
+      <li>Deep session: 90 minutes</li>
+      <li>First step: free consultation, 30 minutes</li>
+    </ul>
+    <a class="btn" href="#contact">Get in touch by email</a>
+    <div class="missing">[missing copy: sponsored route for organisations, and Access to Work routing]</div>
+    <p>Coaching complements, and does not replace, medical or mental health care.</p>
+    <div class="missing">[disclaimer wording to confirm against ICF guidance]</div>
+    <div class="note">Session lengths are not final (IA). "Free" appears again. Whether the consultation is a bookable product is open (IA decision 2).</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Coaching · Block 5 · Testimonials · Copy: candidates from copy guide (live site)</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Confidence at work</h3>
+        <p>"...it was a relief to identify that it wasn't my fault and I can do something about it. ... I feel more confident, motivated, and more in control of my life."</p>
+        <p class="attrib">Client, [role, sector]</p>
+      </div>
+      <div class="card">
+        <h3>Presentation confidence</h3>
+        <p>"After our hypnosis session, I did my presentation at work, and I didn't get the nervous feeling, the physical reaction in my stomach I usually get at all. Just walking in there and presenting and not feeling nervous is a huge win for me!"</p>
+        <p class="attrib">Global eCommerce Lead, [sector]</p>
+      </div>
+      <div class="card"><div class="missing">[missing copy: third quote card]</div></div>
+    </div>
+    <div class="note">Permission and attribution to confirm. The second quote is about hypnosis, so it suits "Beyond work" only.</div>
+  </div>
+</section>
+
+<!-- ===================== METHOD ===================== -->
+<section class="page" id="page-method" data-budget="" data-name="Method">
+  <div class="block">
+    <div class="label">Method · Headline and intro · Copy: copy guide sample 2 (illustrative)</div>
+    <h1>How MiNDology works</h1>
+    <p class="lead">We see what is actually there, get clear on the story underneath, build belief that holds under pressure and turn it into how you show up.</p>
+    <p>MiNDology is the practice behind everything we do. It is a calm, structured approach that draws on coaching, NLP, hypnotherapy and neuroscience, shaped around how different minds actually work. It helps people see themselves clearly enough to believe in who they already are.</p>
+    <div class="note">The IA marks the headline and intro as missing; these are the copy guide's sample and its locked "method in one sentence". No word budget set for this page.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Method · Step 1 · Copy: method block</div>
+    <h2>See</h2>
+    <p>Notice the patterns, strengths and stories that have shaped how you see yourself.</p>
+    <div class="missing">[missing copy: more depth on this step]</div>
+  </div>
+  <div class="block">
+    <div class="label">Method · Step 2 · Copy: method block</div>
+    <h2>Clarify</h2>
+    <p>Find the language and structure for how your mind works.</p>
+    <div class="missing">[missing copy: more depth on this step]</div>
+  </div>
+  <div class="block">
+    <div class="label">Method · Step 3 · Copy: method block</div>
+    <h2>Believe</h2>
+    <p>Build self-trust that holds under pressure.</p>
+    <div class="missing">[missing copy: more depth on this step]</div>
+  </div>
+  <div class="block">
+    <div class="label">Method · Step 4 · Copy: method block</div>
+    <h2>Become</h2>
+    <p>Turn it into how you show up, every day.</p>
+    <div class="missing">[missing copy: more depth on this step]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Method · Close · Copy: copy guide sample 2</div>
+    <p>The path is the same whether it is walked alone or with a team. Many approaches teach coping, adjustments and fitting in. MiNDology does the opposite. Not fit in. Stand out. Success on your own terms.</p>
+    <div class="missing">[missing copy: how the method applies to individuals and to organisations]</div>
+    <div class="missing">[missing copy: CTA label and destination]</div>
+    <div class="note">The close strings four short fragments together, which the copy guide's "go easy on rhythm" rule warns against.</div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="page" id="page-about" data-budget="600" data-name="About">
+  <div class="block">
+    <div class="label">About · Block 1 · Intro and story · Copy: copy guide sample 3 (illustrative), all in "I"</div>
+    <div class="img">[Image slot: Michelle]</div>
+    <h1>Michelle Judd</h1>
+    <h2>I get it, because I have lived it</h2>
+    <p>I spent eighteen years at <span class="pending" title="Named reference: to confirm">Accenture</span>, rising to Managing Director in high-pressure, client-facing roles. I was good at it, and I was quietly carrying every outsider thought there is. I was diagnosed with AuDHD late, while raising four neurodivergent sons.</p>
+    <p>In 2024 I left to found MiNDology, so I could help other people reach the change that transformed my own life. I am an ICF Professional Certified Coach, a Master NLP Practitioner, a certified Hypnotherapist and an ADHD Life Coach. I have worked with over 300 clients, a global Fortune 500 company, a leading media organisation and <span class="pending" title="Pending clearance">FourthRev's Career Accelerator programmes</span>.</p>
+    <p>I call myself The MiNDologist because I stood back, saw the pattern and built the method. I am also the original Successful Outsider®.</p>
+    <p><em>Changing lives. One different mind at a time.</em></p>
+    <div class="note">The "I stood back" line also appears as the quote on Home. The copy guide asks for different lines in different places.</div>
+    <div class="note">Personal detail is Michelle's call (IA). Page length (long story or short) is open.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">About · Block 2 · Credentials · Copy: IA wording (placeholder)</div>
+    <div class="missing">[missing copy: section heading]</div>
+    <ul>
+      <li>PCC (ICF), working toward MCC</li>
+      <li>18 years at former employer, up to Director level</li>
+      <li>ADHD coaching: PCALC, iACT Centre certified</li>
+      <li>Autism: Understanding Autism, L2 and L3 NCFE certified</li>
+      <li>NLP: Licensed Master NLP Practitioner</li>
+      <li>Hypnotherapy: Certified Hypnotherapist</li>
+      <li>Fully insured and DBS checked</li>
+      <li>Client rating: 5-star</li>
+      <li>Session count: 250+</li>
+    </ul>
+    <div class="note">Conflicts with other copy: "working toward MCC" (the copy guide says don't mention MCC until awarded); "Director" vs "Managing Director" in the story above; "250+" vs "over 300"; the rating needs a source. Credentials also appear in the story paragraph, and the copy guide says once per page. Acronyms (PCC, ICF, PCALC, NCFE) need spelling out at first use.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">About · Block 3 · Other work · Copy: copy guide (book), Home deck (song)</div>
+    <div class="missing">[missing copy: section heading]</div>
+    <h3>The Successful Outsider®, the book</h3>
+    <p>A book about thinking differently, from a coach who has lived it. For anyone who has ever wondered whether it is just them. Coming soon.</p>
+    <a class="btn" href="#">Join the list to hear first</a>
+    <h3>Podcast appearances</h3>
+    <div class="missing">[missing copy: podcast appearances, hosted here or linked out]</div>
+    <h3>I'm Not Broken, I'm Unique</h3>
+    <div class="missing">[missing copy: song description for this page; title TBC in the IA]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">About · Block 4 · Contact · Copy: none</div>
+    <div class="missing">[missing copy: closing line]</div>
+    <a class="btn" href="#contact">[Button label TBC]</a>
+    <div class="note">The CTA map lists three options for About: "Book a free consultation", "Start a conversation" and "Go to contact page". The copy guide says "Book a call".</div>
+  </div>
+</section>
+
+<!-- ===================== MEDIA ===================== -->
+<section class="page" id="page-media" data-budget="500" data-name="Media and Speaking">
+  <div class="block">
+    <div class="label">Media and Speaking · Block 1 · Hero · Copy: copy guide sample 4 (illustrative)</div>
+    <h1>Keynotes on thinking differently</h1>
+    <p class="lead">Talks for leaders, teams and communities, from a coach who has lived it. We tailor each one to your audience and your event.</p>
+    <a class="btn" href="#contact">Start a conversation</a>
+    <div class="note">The IA wants an intro for speaker, podcast and panel bookers. This covers keynotes only. The copy guide's CTA is "Book a keynote", the same as the Home card.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Media and Speaking · Block 2 · Talks · Copy: copy guide (one talk)</div>
+    <div class="missing">[missing copy: heading line]</div>
+    <div class="missing">[missing copy: intro for organisations, leadership teams and conferences]</div>
+    <div class="grid">
+      <div class="card">
+        <h3>The Successful Outsider®</h3>
+        <p>Why bright, high-performing people so often feel like outsiders, and what happens when they stop fitting in and start using the way they think on purpose. For audiences who want their people to bring their whole minds to work.</p>
+      </div>
+      <div class="card"><div class="missing">[missing copy: talk 2 title and description]</div></div>
+      <div class="card"><div class="missing">[missing copy: talk 3 title and description]</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Media and Speaking · Block 3 · Podcast feature · Copy: none</div>
+    <div class="missing">[missing copy: podcast title and one-line description]</div>
+    <div class="img">[Image slot: podcast]</div>
+    <a class="textlink" href="#about">Learn more</a>
+    <div class="note">"Learn more" is on the copy guide's list of labels to avoid. It links to About's Other work.</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Media and Speaking · Not in IA · Speaker bio · Copy: copy guide sample 3</div>
+    <h2>Speaker bio (for programmes and press)</h2>
+    <p>Michelle Judd is a transformational coach, speaker and author, and the founder of MiNDology™. After eighteen years at <span class="pending" title="Named reference: to confirm">Accenture</span>, rising to Managing Director, she helps neurodivergent professionals and the organisations that employ them use the way they think as an advantage. She is an ICF Professional Certified Coach. Her book, The Successful Outsider®, is coming soon.</p>
+    <div class="note">Not in the IA, but useful for bookers. The second sentence is 33 words.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Media and Speaking · Block 4 · Closing CTA · Copy: IA</div>
+    <p>Let's keep the conversation going.</p>
+    <a class="btn" href="#contact">Start a conversation</a>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="page" id="page-testimonials" data-budget="" data-name="Testimonials">
+  <div class="block">
+    <div class="label">Testimonials · Headline and intro · Copy: none</div>
+    <div class="missing">[missing copy: page headline]</div>
+    <div class="missing">[missing copy: intro]</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Testimonials · For organisations · Copy: none</div>
+    <h2>For organisations</h2>
+    <div class="missing">[missing copy: quotes from HR sponsors, managers and workshop participants. None collected yet.]</div>
+    <div class="note">Buyers are the main audience, and this is the biggest gap in the proof.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Testimonials · For individuals · Copy: candidates from copy guide (live site)</div>
+    <h2>For individuals</h2>
+    <h3>Belonging and thinking differently</h3>
+    <blockquote>"I felt so very seen."</blockquote>
+    <p class="attrib">Data Scientist, Professional Services</p>
+    <blockquote>"It's like the little voice inside my head is finally being kinder."</blockquote>
+    <p class="attrib">Client, [role, sector]</p>
+    <h3>Confidence at work</h3>
+    <blockquote>"...it was a relief to identify that it wasn't my fault and I can do something about it. ... I feel more confident, motivated, and more in control of my life."</blockquote>
+    <p class="attrib">Client, [role, sector]</p>
+    <blockquote>"After our hypnosis session, I did my presentation at work, and I didn't get the nervous feeling, the physical reaction in my stomach I usually get at all. Just walking in there and presenting and not feeling nervous is a huge win for me!"</blockquote>
+    <p class="attrib">Global eCommerce Lead, [sector]</p>
+    <div class="missing">[remaining testimonials: scope TBC after removing the children's testimonials and reviewing health claims]</div>
+    <a class="btn" href="#contact">Book a call</a>
+  </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section class="page" id="page-products" data-budget="" data-name="Product pages">
+  <div class="block">
+    <div class="label">Product pages · Template order from IA 3.8 · Copy: none</div>
+    <p>One page per product. Each follows the same order: name, who it is for, what changes, what is involved, next step. Blocks TBC.</p>
+  </div>
+  <div class="block">
+    <div class="label">Product page · Neurodivergent buddies · Buyer and end user: organisation</div>
+    <h1>Neurodivergent buddies</h1>
+    <div class="missing">[missing copy: who it is for]</div>
+    <div class="missing">[missing copy: what changes]</div>
+    <div class="missing">[missing copy: what is involved]</div>
+    <div class="missing">[missing copy: next step]</div>
+  </div>
+  <div class="block">
+    <div class="label">Product page · Workshops · Buyer and end user: organisation</div>
+    <h1>Workshops</h1>
+    <div class="missing">[missing copy: who it is for]</div>
+    <div class="missing">[missing copy: what changes]</div>
+    <div class="missing">[missing copy: what is involved (8-part and 4-part series TBC)]</div>
+    <div class="missing">[missing copy: next step]</div>
+  </div>
+  <div class="block">
+    <div class="label">Product page · Individual coaching · Sponsored and self-funded</div>
+    <div class="note">May be covered by the Coaching page (IA open question). Whether self-funded coaching stays a product is also open.</div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="page" id="page-contact" data-budget="250" data-name="Contact">
+  <div class="block">
+    <div class="label">Contact · Block 1 · Intro · Copy: IA (placeholder wording)</div>
+    <h1>Get in touch</h1>
+    <p class="lead">Tell Michelle what you're looking for, and she'll point you to the next step.</p>
+    <div class="note">Third person ("Michelle", "she") on a page that would otherwise be "we". Voice is an open question.</div>
+  </div>
+
+  <div class="block">
+    <div class="label">Contact · Block 2 · Enquiry form · Fields from IA</div>
+    <form onsubmit="return false">
+      <div class="field"><label class="f" for="fn">First name</label><input type="text" id="fn"></div>
+      <div class="field"><label class="f" for="ln">Last name</label><input type="text" id="ln"></div>
+      <div class="field"><label class="f" for="em">Email (required)</label><input type="email" id="em"></div>
+      <div class="field">
+        <span class="f" style="font-weight:600;font-size:15px">I am a</span><br>
+        <label><input type="radio" name="who" value="org" checked> Organisation</label>
+        <label><input type="radio" name="who" value="ind"> Individual</label>
+      </div>
+      <div class="field"><label class="f" for="svc">Service</label><select id="svc"></select></div>
+      <div class="field"><label class="f" for="msg">Message (required)</label><textarea id="msg" rows="4"></textarea></div>
+      <div class="field"><label class="f" for="ph">Phone number (optional)</label><input type="tel" id="ph"></div>
+      <button class="btn" type="submit" style="background:#fff;font:inherit;font-weight:600;cursor:pointer">Send enquiry</button>
+    </form>
+    <div class="note">Form or email is open (IA decision 4). The brief proposes one route by email, with an "Email her" CTA. Individual service options are TBC.</div>
+  </div>
+
+  <div class="block extra">
+    <div class="label">Contact · Alternative if this becomes "Book a Call" · Copy: copy guide sample 5</div>
+    <h2>Let's talk</h2>
+    <p>Book a call for a relaxed conversation about where you are and whether we can help. There is no pressure and no obligation. We will listen first.</p>
+    <p><strong>What to expect.</strong> You choose a time, we talk for [30] minutes, and you leave with a clear sense of what happens next.</p>
+    <p>Booking for your organisation? Tell us about your team.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="label">Global · Footer · Copy: copy guide (tagline, company name); rest missing</div>
+    <p><strong>MiNDology™</strong><br><em>Taking Care of Hearts and Minds</em></p>
+    <div class="missing">[missing copy: footer links, contact details and small print]</div>
+    <p>© MiNDology Coaching</p>
+    <div class="note">The IA says footer content is TBC. Tagline and "MiNDology Coaching in the footer" are copy guide recommendations.</div>
+  </div>
+</footer>
+
+<script>
+  const pages = ["home","organisations","coaching","method","about","media","testimonials","products","contact"];
+  const services = {
+    org: ["Workshops (8-part and 4-part series)","Buddy, mentor and training programmes","Employer-sponsored coaching","Leadership support","Keynote and speaking","I don't know yet"],
+    ind: ["[Coaching options to be confirmed]","I don't know yet"]
+  };
+  function fillServices() {
+    const who = document.querySelector('input[name=who]:checked').value;
+    document.getElementById('svc').innerHTML = services[who].map(s => `<option>${s}</option>`).join('');
+  }
+  function countWords(page) {
+    const clone = page.cloneNode(true);
+    clone.querySelectorAll('.note,.label,.missing,.img,form').forEach(n => n.remove());
+    const words = clone.textContent.trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w));
+    return words.length;
+  }
+  function show() {
+    let id = location.hash.replace('#','');
+    if (!pages.includes(id)) id = 'home';
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + id));
+    const page = document.getElementById('page-' + id);
+    const n = countWords(page);
+    const b = page.dataset.budget;
+    document.getElementById('wordcount').textContent =
+      `${page.dataset.name}: about ${n} words of copy` + (b ? ` (copy guide budget ${b})` : ' (no budget set)');
+    window.scrollTo(0,0);
+  }
+  document.getElementById('t-notes').addEventListener('change', e => document.body.classList.toggle('hide-notes', !e.target.checked));
+  document.getElementById('t-labels').addEventListener('change', e => document.body.classList.toggle('hide-labels', !e.target.checked));
+  document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', fillServices));
+  window.addEventListener('hashchange', show);
+  fillServices();
+  show();
+</script>
+</body>
+</html>

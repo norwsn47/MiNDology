@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiNDology</title>
+<style>
+  :root {
+    --purple:#5b2a86;
+    --ink:#1c1f33;
+    --muted:#5f6270;
+    --alt:#f6f5f8;
+    --line:#e4e2ea;
+    --img:#d9d9dc;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:Calibri,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); font-size:18px; line-height:1.65; background:#fff; }
+  h1,h2,h3 { font-family:var(--serif); font-weight:400; line-height:1.2; margin:0 0 18px; }
+  h1 { font-size:clamp(2.4rem,5vw,3.6rem); }
+  h2 { font-size:clamp(1.8rem,3.4vw,2.5rem); }
+  h3 { font-size:1.35rem; margin-bottom:10px; }
+  p { margin:0 0 16px; }
+  a { color:var(--purple); }
+  .container { max-width:1120px; margin:0 auto; padding:0 32px; }
+  .narrow { max-width:720px; margin:0 auto; }
+  .center { text-align:center; }
+  .section { padding:96px 0; }
+  .section.alt { background:var(--alt); }
+  .section.tight { padding:64px 0; }
+  .eyebrow { color:var(--purple); font-size:15px; font-weight:600; margin-bottom:14px; letter-spacing:.02em; }
+  .lead { font-size:1.3rem; line-height:1.5; }
+  .muted { color:var(--muted); }
+  .tbc { color:#8a8c96; font-style:italic; }
+  .btn { display:inline-block; background:var(--purple); color:#fff; text-decoration:none; padding:14px 28px; font-weight:600; font-size:16px; border-radius:2px; margin:8px 10px 0 0; border:2px solid var(--purple); }
+  .btn.outline { background:transparent; color:var(--purple); }
+  .textlink { font-weight:600; text-decoration:none; border-bottom:1px solid currentColor; }
+  .img { background:var(--img); width:100%; aspect-ratio:4/5; display:flex; align-items:flex-end; padding:14px; color:#6c6e78; font-size:13px; }
+  .img.wide { aspect-ratio:16/10; }
+  .img.square { aspect-ratio:1/1; }
+  .img.short { aspect-ratio:3/1; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+  .split.reverse > :first-child { order:2; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  .card .img { margin-bottom:22px; }
+  .rule { width:56px; height:2px; background:var(--purple); margin:0 0 24px; border:0; }
+  .center .rule { margin-left:auto; margin-right:auto; }
+  .step-num { font-family:var(--serif); font-size:2rem; color:var(--purple); }
+  blockquote { margin:0 0 12px; font-family:var(--serif); font-size:1.6rem; line-height:1.35; }
+  .attrib { font-size:15px; color:var(--muted); }
+  .quote-card { background:#fff; padding:32px; border-top:2px solid var(--purple); }
+  .quote-card p.q { font-family:var(--serif); font-size:1.2rem; line-height:1.45; }
+  ul.clean { list-style:none; padding:0; margin:0 0 16px; }
+  ul.clean li { padding:12px 0; border-bottom:1px solid var(--line); }
+  ul.clean li:first-child { border-top:1px solid var(--line); }
+  .creds { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px; list-style:none; padding:0; margin:28px 0; font-size:16px; }
+  .creds li + li::before { content:""; }
+  .stat { font-family:var(--serif); font-size:2.6rem; color:var(--purple); }
+  .logo-slot { background:var(--img); height:72px; }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; }
+  .tags li { border:1px solid var(--line); padding:8px 14px; font-size:16px; background:#fff; }
+
+  /* header */
+  .topline { height:4px; background:var(--purple); }
+  header.site { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:5; }
+  header.site .container { display:flex; align-items:center; justify-content:space-between; gap:32px; min-height:84px; flex-wrap:nowrap; }
+  nav { margin-left:auto; }
+  .logo { font-family:var(--serif); font-size:1.6rem; color:var(--ink); text-decoration:none; }
+  nav ul { list-style:none; display:flex; flex-wrap:nowrap; white-space:nowrap; gap:6px 20px; padding:0; margin:0; font-size:16px; }
+  nav a { color:var(--ink); text-decoration:none; }
+  nav a.current { color:var(--purple); border-bottom:2px solid var(--purple); }
+  .header-cta { padding:10px 20px; margin:0; font-size:15px; white-space:nowrap; }
+  .header-ctas { display:flex; gap:10px; }
+  @media (max-width:1280px) { .header-ctas { display:none; } }
+
+  .page { display:none; }
+  .page.active { display:block; }
+
+  form .field { margin-bottom:20px; }
+  form label.f { display:block; font-weight:600; font-size:15px; margin-bottom:6px; }
+  form input[type=text], form input[type=email], form input[type=tel], form select, form textarea { width:100%; padding:12px; border:1px solid #b9b7c2; font:inherit; font-size:16px; background:#fff; }
+  .radio-row label { margin-right:24px; }
+
+  footer.site { background:var(--ink); color:#e8e7ee; padding:72px 0 48px; font-size:16px; }
+  footer.site a { color:#e8e7ee; text-decoration:none; }
+  footer.site .logo { color:#fff; }
+  footer.site .tbc { color:#a9abb6; }
+  .foot-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; }
+  .foot-grid ul { list-style:none; padding:0; margin:0; line-height:2; }
+  .small { font-size:14px; color:#a9abb6; margin-top:48px; }
+
+  @media (max-width:860px) {
+    .split, .grid-2, .grid-4, .foot-grid { grid-template-columns:1fr; gap:40px; }
+    .grid-3 { gap:24px; }
+    .card .btn { padding:10px 14px; font-size:15px; }
+    .split.reverse > :first-child { order:0; }
+    .hero-img { aspect-ratio:16/10; }
+    .section { padding:64px 0; }
+    header.site { position:static; }
+    header.site .container { padding-top:16px; padding-bottom:16px; flex-wrap:wrap; }
+    nav { margin-left:0; }
+    nav ul { flex-wrap:wrap; white-space:normal; }
+    .header-cta { display:none; }
+  }
+  @media (max-width:640px) { .grid-3 { grid-template-columns:1fr; gap:40px; } }
+  .hero-banner { aspect-ratio:16/7; margin:48px 0 40px; }
+  .step-card { background:#fff; padding:28px 24px; }
+  .quote-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; margin:40px 0 16px; }
+  .quote-grid .quote-card { background:var(--alt); }
+  .quote-grid .feature p.q { font-size:1.5rem; }
+  .carousel-ctrl { display:flex; justify-content:center; gap:12px; margin-bottom:32px; }
+  .carousel-ctrl button { width:44px; height:44px; border:1px solid var(--line); background:#fff; font-size:22px; color:var(--purple); cursor:pointer; }
+  .offer.ind { outline:2px solid var(--purple); outline-offset:12px; }
+  header.site .container { max-width:1360px; }
+  @media (max-width:860px) { .quote-grid { grid-template-columns:1fr; } .hero-banner { aspect-ratio:16/10; } }
+  .panel { background:#fff; padding:28px 24px; }
+  .section:not(.alt) .panel, .section:not(.alt) .step-card { background:var(--alt); }
+  .panel h3 { margin-top:0; }
+  .panel p:last-child { margin-bottom:0; }
+  .access { border:1px dashed var(--purple); padding:12px 14px; margin-top:16px; font-size:16px; background:#fff; }
+  .founder { display:grid; grid-template-columns:1fr 240px; gap:64px; align-items:start; max-width:1000px; }
+  .img.circle { aspect-ratio:1/1; border-radius:50%; justify-content:center; align-items:center; text-align:center; }
+  @media (max-width:560px) { .founder { grid-template-columns:1fr 120px; gap:24px; } }
+  /* All text left aligned */
+  .center { text-align:left; }
+  .center .rule, .rule { margin-left:0; margin-right:0; }
+  .narrow { margin-left:0; margin-right:auto; }
+  .container.narrow { max-width:1120px; margin-left:auto; margin-right:auto; }
+  .container.narrow > * { max-width:720px; }
+  .creds { justify-content:flex-start; }
+  .carousel-ctrl { justify-content:flex-start; }
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+<header class="site">
+  <div class="container">
+    <a class="logo" href="#home">MiNDology™</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#organisations">For Organisations</a></li>
+        <li><a href="#coaching">For Individuals</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#media">Media and Speaking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn header-cta" href="#contact">Start a conversation</a>
+      <a class="btn outline header-cta" href="#coaching">Book a free consultation</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<div class="page" id="page-home">
+
+  <!-- 01 Hero -->
+  <section class="section">
+    <div class="container">
+      <div class="img hero-banner" style="margin-top:0">Hero image</div>
+      <div class="narrow center">
+        <h1>The Successful Outsider®</h1>
+        <p class="lead">We work with people who think differently, and we show them how to stop fitting in and finally belong.</p>
+        <p class="muted">Some of the most capable people spend years adapting to fit. It can work well, but it takes a lot of energy, and it can leave people feeling they never quite get to be themselves. MiNDology helps people see themselves clearly enough to believe in who they already are, and to use the way they think, on purpose, as their advantage.</p>
+        <a class="btn" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Credibility line -->
+  <section class="section tight alt">
+    <div class="container grid-3 center">
+      <div><div class="stat">Over 300</div><p class="muted">clients</p></div>
+      <div><div class="stat tbc">[Rating]</div><p class="tbc">[Average client rating]</p></div>
+      <div><div class="stat tbc">[Years]</div><p class="tbc">[Former employer and seniority]</p></div>
+    </div>
+  </section>
+
+  <!-- 03 Who it is for -->
+  <section class="section">
+    <div class="container narrow center">
+      <h2>Who this is for</h2>
+      <p class="lead">MiNDology was developed with neurodivergence in mind, and it works for anyone who has always felt like an outsider. You do not need a diagnosis or a label.</p>
+      <ul class="clean" style="text-align:left;margin:32px 0">
+        <li>ADHD, autism and dyslexia, and other neurodivergent minds.</li>
+        <li>For neurodivergent professionals, and for the colleagues and friends alongside them.</li>
+      </ul>
+      <h3>How can we help?</h3>
+      <p>Whether you are looking for yourself or for the people you work with, a call is the easiest place to start.</p>
+    </div>
+  </section>
+
+  <!-- 04 Method summary (artboard places it above the offers) -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center narrow">
+        <h2>How the change happens</h2>
+        <p class="lead">The path is the same whether it is walked alone or with a team.</p>
+      </div>
+      <div class="grid-4" style="margin-top:48px">
+        <div class="step-card"><div class="step-num">1</div><h3>See</h3><p>Notice the patterns, strengths and stories that have shaped how you see yourself.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Clarify</h3><p>Find the language and structure for how your mind works.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Believe</h3><p>Build self-trust that holds under pressure.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Become</h3><p>Turn it into how you show up, every day.</p></div>
+      </div>
+      <div class="narrow center" style="margin-top:56px">
+        <blockquote class="tbc">[Client quote]</blockquote>
+        <p class="attrib">[Role, sector]</p>
+        <p style="margin-top:24px"><a class="textlink" href="#method">Explore the method</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 The six offers -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center tbc">[Offers heading]</h2>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="card offer">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For organisations</p>
+          <h3>Buddy programme for teams</h3>
+          <p class="tbc">[Short description]</p>
+          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+        </div>
+        <div class="card offer">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For organisations</p>
+          <h3>Workshops</h3>
+          <p>Single sessions on awareness, confidence and better conversations.</p>
+          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+        </div>
+        <div class="card offer">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For organisations</p>
+          <h3>Keynote and speaking</h3>
+          <p>Keynotes and talks on thinking differently, from a coach who has lived it.</p>
+          <a class="btn outline" href="#media">Book a keynote</a>
+        </div>
+        <div class="card offer">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For organisations</p>
+          <h3>Employer-sponsored individual coaching</h3>
+          <p class="tbc">[Short description]</p>
+          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+        </div>
+        <div class="card offer">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For organisations</p>
+          <h3>Leadership and training for organisations</h3>
+          <p>Guidance for leaders on difference, energy and performance.</p>
+          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+        </div>
+        <div class="card offer ind">
+          <div class="img wide">Image</div>
+          <p class="eyebrow">For individuals</p>
+          <h3>Private one-to-one coaching</h3>
+          <p>One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+          <a class="btn outline" href="#coaching">Go to the coaching page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Founder story: text left, image right -->
+  <section class="section alt">
+    <div class="container founder">
+      <div>
+        <h2>Michelle Judd</h2>
+        <p class="eyebrow">The MiNDologist™, transformational coach, speaker and author.</p>
+        <p>Michelle spent eighteen years at Accenture, rising to Managing Director in high-pressure, client-facing roles. She was diagnosed with AuDHD late, while raising four neurodivergent sons, and left in 2024 to found MiNDology.</p>
+        <blockquote style="font-size:1.35rem">"I call myself The MiNDologist because I stood back, saw the pattern and built the method."</blockquote>
+        <a class="btn" href="#about">Read Michelle's story</a>
+        <p class="muted" style="margin-top:28px;font-size:16px"><a href="#about">The Successful Outsider®, the book (coming soon)</a> · <a href="#about">Podcast appearances</a> · <a href="#about">I'm Not Broken, I'm Unique</a></p>
+      </div>
+      <div class="img circle">Photo of Michelle</div>
+    </div>
+  </section>
+
+  <!-- 07 Testimonials: figures, then a quote carousel -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center">Words from people who felt seen</h2>
+      <div class="grid-3 center" style="margin-top:32px">
+        <div><div class="stat">96%</div><p class="muted">would recommend <span class="tbc">[to confirm]</span></p></div>
+        <div><div class="stat">80%</div><p class="muted">rated workshops 4 or 5 stars <span class="tbc">[to confirm]</span></p></div>
+        <div><div class="stat">5.0</div><p class="muted">average rating <span class="tbc">[to confirm]</span></p></div>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card feature"><p class="q tbc">[Client quote, selected for HR and I&amp;D buyers]</p><p class="attrib">[Role, sector]</p></div>
+        <div class="quote-card"><p class="q tbc">[Client quote]</p><p class="attrib">[Role, sector]</p></div>
+        <div class="quote-card"><p class="q tbc">[Client quote]</p><p class="attrib">[Role, sector]</p></div>
+      </div>
+      <div class="carousel-ctrl">
+        <button type="button" aria-label="Previous quote">‹</button>
+        <button type="button" aria-label="Next quote">›</button>
+      </div>
+      <p class="center"><a class="btn outline" href="#testimonials">Read more client stories</a></p>
+    </div>
+  </section>
+
+  <!-- 08 Next step -->
+  <section class="section alt">
+    <div class="container narrow center">
+      <hr class="rule">
+      <h2 class="tbc">[Closing line]</h2>
+      <a class="btn" href="#contact">Email her</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ORGANISATIONS ===================== -->
+<div class="page" id="page-organisations">
+
+  <!-- 01 Hero: image, then headline -->
+  <section class="section">
+    <div class="container">
+      <div class="img hero-banner" style="margin-top:0">Hero image</div>
+      <div class="narrow">
+        <p class="eyebrow">For Organisations</p>
+        <h1>The Successful Outsider® at Work</h1>
+        <p class="lead">Neuroinclusion workshops and programmes for professional services and consulting teams. Built around neurodivergent talent, and designed to help everyone.</p>
+        <p>Your people are bright, client-facing and under pressure. Some think differently, and many have learned to hide it. That costs you energy, engagement and, over time, talent.</p>
+        <p>We help HR, People, EDI and L&amp;D teams change that. Our workshops and programmes give managers and colleagues the language and confidence to work well with difference.</p>
+        <a class="btn" href="#contact">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Statistics strip -->
+  <section class="section tight alt">
+    <div class="container grid-3 center">
+      <div><div class="stat tbc">[Number]</div><p class="tbc">[Label and source]</p></div>
+      <div><div class="stat tbc">[Number]</div><p class="tbc">[Label and source]</p></div>
+      <div><div class="stat tbc">[Number]</div><p class="tbc">[Label and source]</p></div>
+    </div>
+  </section>
+
+  <!-- 02b Who we have worked with before -->
+  <section class="section tight">
+    <div class="container">
+      <h2 class="center tbc" style="font-size:1.5rem">[Who we have worked with heading]</h2>
+      <div class="grid-3" style="margin-top:24px">
+        <div class="logo-slot"></div><div class="logo-slot"></div><div class="logo-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Themes -->
+  <section class="section alt">
+    <div class="container">
+      <h2 class="center tbc">[Themes heading]</h2>
+      <p class="center tbc">[Intro]</p>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="panel"><h3>Clarity, structure and communication</h3><p>How different minds process and share information</p></div>
+        <div class="panel"><h3>Flexible working, energy and environment</h3><p>Conditions for different thinkers to do their best work</p></div>
+        <div class="panel"><h3>Wellbeing and psychological safety</h3><p>Safety to stop masking and contribute fully</p></div>
+        <div class="panel"><h3>Neurodiversity awareness and universal design</h3><p>How different minds work, for everyone</p></div>
+        <div class="panel"><h3>Autonomy and strength-based working</h3><p>Playing to how people are built</p></div>
+        <div class="panel"><h3>Leadership, culture and systems</h3><p>Structural shifts that make neuroinclusion real</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 How to work together -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center tbc">[How to work together heading]</h2>
+      <p class="center">Pick the format that fits your organisation.</p>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="panel"><h3>Workshops</h3><p>Single sessions on awareness, confidence and better conversations.</p><p class="muted" style="font-size:16px">8-part and 4-part series, built on the Mirror Principle: same framework, two points of view. <span class="tbc">[Detail TBC]</span></p></div>
+        <div class="panel"><h3>Buddy, mentor and training programmes</h3><p>Neurodivergent buddy and mentor schemes.</p></div>
+        <div class="panel"><h3>Employer-sponsored coaching</h3><p class="tbc">[Format TBC]</p></div>
+        <div class="panel"><h3>Leadership support</h3><p>Guidance for leaders on difference, energy and performance.</p></div>
+        <div class="panel"><h3>Keynote and speaking</h3><p>Talks for organisations, leadership teams and conferences.</p></div>
+        <div class="panel"><h3>Not sure yet?</h3><p>Talk it through first.</p></div>
+      </div>
+      <p class="center" style="margin-top:40px"><a class="btn" href="#contact">Contact me to discuss further</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== COACHING ===================== -->
+<div class="page" id="page-coaching">
+
+  <!-- 01 Hero: image, then headline -->
+  <section class="section">
+    <div class="container">
+      <div class="img hero-banner" style="margin-top:0">Hero image</div>
+      <div class="narrow">
+        <p class="eyebrow">For individuals</p>
+        <h1>Neurodivergent Coaching</h1>
+        <p class="lead">One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+        <a class="btn" href="#contact">Book a free consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Who it is for: two groups, one person -->
+  <section class="section alt">
+    <div class="container">
+      <div class="narrow center">
+        <h2 class="tbc">[Who it is for heading]</h2>
+        <p>We work with ADHD, autistic and dyslexic professionals, and with other neurodivergent minds. Many people we work with have never had a label, or are navigating stress, imposter syndrome and overwhelm. You do not need a diagnosis.</p>
+      </div>
+      <div class="grid-2" style="margin-top:40px">
+        <div class="panel">
+          <h3>At work</h3>
+          <ul class="clean">
+            <li>Executive coaching for senior leaders</li>
+            <li>Career coaching at a career crossroads</li>
+            <li>Neurodiversity success, diagnosed or self-identifying</li>
+          </ul>
+          <div class="access"><strong>Access to Work:</strong> where eligible, a funded route for neurodivergent professionals in employment</div>
+        </div>
+        <div class="panel">
+          <h3>Beyond work</h3>
+          <ul class="clean">
+            <li>Hypnotherapy for confidence, calm, habits, anxiety, phobias and emotional patterns</li>
+            <li>NLP support for old beliefs and internal language</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Method -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center tbc">[Method heading]</h2>
+      <div class="grid-4" style="margin-top:40px">
+        <div class="step-card"><div class="step-num">1</div><h3>See</h3><p>Notice the patterns, strengths and stories that have shaped how you see yourself.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Clarify</h3><p>Find the language and structure for how your mind works.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Believe</h3><p>Build self-trust that holds under pressure.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Become</h3><p>Turn it into how you show up, every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 How we work: session formats -->
+  <section class="section alt">
+    <div class="container">
+      <div class="narrow center">
+        <h2 class="tbc">[Sessions heading]</h2>
+        <p><strong>What is involved.</strong> We work together one to one through See, Clarify, Believe, Become.</p>
+      </div>
+      <div class="grid-2" style="margin-top:40px">
+        <div class="panel"><h3>Coaching session</h3><p class="muted">60 minutes</p></div>
+        <div class="panel"><h3>Deep session</h3><p class="muted">90 minutes</p></div>
+      </div>
+      <div class="panel" style="margin-top:40px">
+        <h3>First step: free consultation</h3>
+        <p class="muted">30 minutes</p>
+        <a class="btn" href="#contact">Get in touch by email</a>
+      </div>
+      <p class="tbc" style="margin-top:24px">[For organisation buyers: how the sponsored route works, and Access to Work routing]</p>
+      <p class="muted" style="font-size:16px">Coaching complements, and does not replace, medical or mental health care.</p>
+    </div>
+  </section>
+
+  <!-- 05 Testimonials: individual clients, carousel -->
+  <section class="section">
+    <div class="container">
+      <div class="quote-grid" style="margin-top:0">
+        <div class="quote-card feature">
+          <p class="q">"...it was a relief to identify that it wasn't my fault and I can do something about it. ... I feel more confident, motivated, and more in control of my life."</p>
+          <p class="attrib">Client, <span class="tbc">[role, sector]</span></p>
+        </div>
+        <div class="quote-card">
+          <p class="q">"After our hypnosis session, I did my presentation at work, and I didn't get the nervous feeling, the physical reaction in my stomach I usually get at all. Just walking in there and presenting and not feeling nervous is a huge win for me!"</p>
+          <p class="attrib">Global eCommerce Lead, <span class="tbc">[sector]</span></p>
+        </div>
+        <div class="quote-card"><p class="q tbc">[Client quote]</p><p class="attrib">[Role, sector]</p></div>
+      </div>
+      <div class="carousel-ctrl">
+        <button type="button" aria-label="Previous quote">‹</button>
+        <button type="button" aria-label="Next quote">›</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== METHOD ===================== -->
+<div class="page" id="page-method">
+
+  <section class="section">
+    <div class="container narrow center">
+      <p class="eyebrow">The method</p>
+      <h1>How MiNDology works</h1>
+      <p class="lead">We see what is actually there, get clear on the story underneath, build belief that holds under pressure and turn it into how you show up.</p>
+      <p class="muted">MiNDology is the practice behind everything we do. It is a calm, structured approach that draws on coaching, NLP, hypnotherapy and neuroscience, shaped around how different minds actually work. It helps people see themselves clearly enough to believe in who they already are.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container split">
+      <div class="img wide">Image</div>
+      <div><div class="step-num">1</div><h2>See</h2><p class="lead">Notice the patterns, strengths and stories that have shaped how you see yourself.</p><p class="tbc">[More on this step]</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split reverse">
+      <div class="img wide">Image</div>
+      <div><div class="step-num">2</div><h2>Clarify</h2><p class="lead">Find the language and structure for how your mind works.</p><p class="tbc">[More on this step]</p></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container split">
+      <div class="img wide">Image</div>
+      <div><div class="step-num">3</div><h2>Believe</h2><p class="lead">Build self-trust that holds under pressure.</p><p class="tbc">[More on this step]</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split reverse">
+      <div class="img wide">Image</div>
+      <div><div class="step-num">4</div><h2>Become</h2><p class="lead">Turn it into how you show up, every day.</p><p class="tbc">[More on this step]</p></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container narrow center">
+      <hr class="rule">
+      <p class="lead">The path is the same whether it is walked alone or with a team. Many approaches teach coping, adjustments and fitting in. MiNDology does the opposite. Not fit in. Stand out. Success on your own terms.</p>
+      <p class="tbc">[How the method applies to individuals and to organisations]</p>
+      <a class="btn tbc" href="#contact" style="color:#fff">[CTA label]</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div class="page" id="page-about">
+
+  <!-- 01 Intro and story: name leads, image below -->
+  <section class="section">
+    <div class="container">
+      <div class="narrow">
+        <h1>Michelle Judd</h1>
+        <p class="lead" style="font-family:var(--serif);font-size:1.5rem">I get it, because I have lived it</p>
+        <p>I spent eighteen years at Accenture, rising to Managing Director in high-pressure, client-facing roles. I was good at it, and I was quietly carrying every outsider thought there is. I was diagnosed with AuDHD late, while raising four neurodivergent sons.</p>
+        <p>In 2024 I left to found MiNDology, so I could help other people reach the change that transformed my own life. I am an ICF Professional Certified Coach, a Master NLP Practitioner, a certified Hypnotherapist and an ADHD Life Coach. I have worked with over 300 clients, a global Fortune 500 company, a leading media organisation and FourthRev's Career Accelerator programmes.</p>
+        <p>I call myself The MiNDologist because I stood back, saw the pattern and built the method. I am also the original Successful Outsider®.</p>
+        <p style="font-family:var(--serif);font-size:1.3rem;color:var(--purple)">Changing lives. One different mind at a time.</p>
+      </div>
+      <div class="img hero-banner" style="margin-bottom:0">Photo of Michelle</div>
+    </div>
+  </section>
+
+  <!-- 02 Credentials -->
+  <section class="section alt">
+    <div class="container">
+      <h2 class="center tbc">[Credentials heading]</h2>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="panel"><h3>PCC (ICF)</h3><p>Working toward MCC</p></div>
+        <div class="panel"><h3>18 years at Accenture</h3><p>Up to Director level</p></div>
+        <div class="panel"><h3>PCALC (ADHD)</h3><p>Professional Certified ADHD Life Coach, iACT Centre certified</p></div>
+        <div class="panel"><h3>Autism</h3><p>Understanding Autism, L2 and L3 NCFE certified</p></div>
+        <div class="panel"><h3>NLP</h3><p>Licensed Master NLP Practitioner, Society of NLP</p></div>
+        <div class="panel"><h3>Hypnotherapy</h3><p>Certified Hypnotherapist, IAPCP</p></div>
+      </div>
+      <p class="center muted" style="margin-top:32px">Fully insured and DBS checked · 5-star rating from clients · 250+ client sessions</p>
+    </div>
+  </section>
+
+  <!-- 03 Other work -->
+  <section class="section">
+    <div class="container narrow">
+      <h2 class="center tbc">[Other work heading]</h2>
+      <ul class="clean" style="margin-top:32px">
+        <li>The Successful Outsider®, the book <span class="muted">· coming soon</span></li>
+        <li>Podcast appearances</li>
+        <li>I'm Not Broken, I'm Unique <span class="muted">· a song</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 Contact -->
+  <section class="section alt">
+    <div class="container narrow center">
+      <hr class="rule">
+      <h2 class="tbc">[Closing line]</h2>
+      <a class="btn" href="#contact">Go to contact page</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== MEDIA ===================== -->
+<div class="page" id="page-media">
+
+  <section class="section">
+    <div class="container split reverse">
+      <div class="img hero-img">Photo of Michelle speaking</div>
+      <div>
+        <p class="eyebrow">Media and Speaking</p>
+        <h1>Keynotes on thinking differently</h1>
+        <p class="lead">Talks for leaders, teams and communities, from a coach who has lived it. We tailor each one to your audience and your event.</p>
+        <a class="btn" href="#contact">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="narrow center">
+        <h2 class="tbc">[Talks heading]</h2>
+        <p class="tbc">[Intro for organisations, leadership teams and conferences]</p>
+      </div>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="card">
+          <div class="img wide">Image</div>
+          <h3>The Successful Outsider®</h3>
+          <p>Why bright, high-performing people so often feel like outsiders, and what happens when they stop fitting in and start using the way they think on purpose. For audiences who want their people to bring their whole minds to work.</p>
+        </div>
+        <div class="card"><div class="img wide">Image</div><h3 class="tbc">[Talk title]</h3><p class="tbc">[Description]</p></div>
+        <div class="card"><div class="img wide">Image</div><h3 class="tbc">[Talk title]</h3><p class="tbc">[Description]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split reverse">
+      <div class="img wide">Podcast image</div>
+      <div>
+        <h2 class="tbc">[Podcast title]</h2>
+        <p class="tbc">[One-line description]</p>
+        <a class="textlink" href="#about">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section alt">
+    <div class="container narrow center">
+      <hr class="rule">
+      <h2>Let's keep the conversation going.</h2>
+      <a class="btn" href="#contact">Start a conversation</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<div class="page" id="page-testimonials">
+
+  <section class="section">
+    <div class="container narrow center">
+      <h1 class="tbc">[Testimonials headline]</h1>
+      <p class="lead tbc">[Intro]</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>For organisations</h2>
+      <div class="grid-3" style="margin-top:32px">
+        <div class="quote-card"><p class="q tbc">[Quote from an HR sponsor]</p><p class="attrib">[Role, sector]</p></div>
+        <div class="quote-card"><p class="q tbc">[Quote from a manager]</p><p class="attrib">[Role, sector]</p></div>
+        <div class="quote-card"><p class="q tbc">[Quote from a workshop participant]</p><p class="attrib">[Role, sector]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>For individuals</h2>
+      <p class="eyebrow" style="margin-top:32px">Belonging and thinking differently</p>
+      <div class="grid-2">
+        <div class="quote-card" style="background:var(--alt)"><p class="q">"I felt so very seen."</p><p class="attrib">Data Scientist, Professional Services</p></div>
+        <div class="quote-card" style="background:var(--alt)"><p class="q">"It's like the little voice inside my head is finally being kinder."</p><p class="attrib">Client, <span class="tbc">[role, sector]</span></p></div>
+      </div>
+      <p class="eyebrow" style="margin-top:40px">Confidence at work</p>
+      <div class="grid-2">
+        <div class="quote-card" style="background:var(--alt)"><p class="q">"...it was a relief to identify that it wasn't my fault and I can do something about it. ... I feel more confident, motivated, and more in control of my life."</p><p class="attrib">Client, <span class="tbc">[role, sector]</span></p></div>
+        <div class="quote-card" style="background:var(--alt)"><p class="q">"After our hypnosis session, I did my presentation at work, and I didn't get the nervous feeling, the physical reaction in my stomach I usually get at all. Just walking in there and presenting and not feeling nervous is a huge win for me!"</p><p class="attrib">Global eCommerce Lead, <span class="tbc">[sector]</span></p></div>
+      </div>
+      <p class="center" style="margin-top:48px"><a class="btn" href="#contact">Book a call</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="page" id="page-contact">
+
+  <section class="section">
+    <div class="container narrow">
+      <h1>Get in touch</h1>
+      <p class="lead">Tell Michelle what you're looking for, and she'll point you to the next step.</p>
+      <form onsubmit="return false" style="margin-top:40px">
+        <div class="grid-2" style="gap:20px">
+          <div class="field"><label class="f" for="fn">First name</label><input type="text" id="fn"></div>
+          <div class="field"><label class="f" for="ln">Last name</label><input type="text" id="ln"></div>
+        </div>
+        <div class="field"><label class="f" for="em">Email (required)</label><input type="email" id="em"></div>
+        <div class="field radio-row">
+          <span class="f" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">I am a</span>
+          <label><input type="radio" name="who" value="ind"> Individual</label>
+          <label><input type="radio" name="who" value="org" checked> Organisation</label>
+        </div>
+        <div class="field"><label class="f" for="svc">Service you're most interested in</label><select id="svc"></select></div>
+        <div class="field"><label class="f" for="msg">Message (required)</label><textarea id="msg" rows="6"></textarea></div>
+        <div class="field"><label class="f" for="ph">Phone number (optional)</label><input type="tel" id="ph"></div>
+        <button class="btn" type="submit" style="font:inherit;font-weight:600;cursor:pointer">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home">MiNDology™</a>
+        <p style="font-family:var(--serif);font-style:italic;margin-top:10px">Taking Care of Hearts and Minds</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#organisations">For Organisations</a></li>
+          <li><a href="#coaching">For Individuals</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#media">Media and Speaking</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li class="tbc">[Contact details]</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">© MiNDology Coaching <span class="tbc">[Small print]</span></p>
+  </div>
+</footer>
+
+<script>
+  const pages = ["home","organisations","coaching","method","about","media","testimonials","contact"];
+  const services = {
+    org: ["Workshops (8-part and 4-part series)","Buddy, mentor and training programmes","Employer-sponsored coaching","Leadership support","Keynote and speaking","I don't know yet"],
+    ind: ["[Coaching options]","I don't know yet"]
+  };
+  function fillServices() {
+    const who = document.querySelector('input[name=who]:checked').value;
+    document.getElementById('svc').innerHTML = ['<option value="">Select a service</option>'].concat(services[who].map(s => `<option>${s}</option>`)).join('');
+  }
+  function show() {
+    let id = location.hash.replace('#','');
+    if (!pages.includes(id)) id = 'home';
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', fillServices));
+  window.addEventListener('hashchange', show);
+  fillServices();
+  show();
+</script>
+</body>
+</html>
