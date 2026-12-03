@@ -134,6 +134,15 @@
   .container.narrow > * { max-width:720px; }
   .creds { justify-content:flex-start; }
   .carousel-ctrl { justify-content:flex-start; }
+  .group-head { font-size:1.6rem; padding-bottom:14px; border-bottom:1px solid var(--line); margin:40px 0 32px; }
+  .cardlink { display:inline-block; font-size:15px; font-weight:600; color:var(--purple); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px; }
+  .split-card { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .split-card .img { margin-bottom:0; }
+  @media (max-width:640px) { .split-card { grid-template-columns:1fr; gap:22px; } }
+  .founder { row-gap:0; }
+  .founder-name { grid-column:1 / -1; margin-bottom:18px; }
+  .tbc-banner { background:var(--ink); color:#fff; font-size:15px; padding:12px 0; }
+  .tbc-banner[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -158,6 +167,8 @@
     </div>
   </div>
 </header>
+
+<div class="tbc-banner" id="tbc-banner" role="note"><div class="container"><strong>Copy TBC:</strong> to be written. The wording on this page is placeholder.</div></div>
 
 <main>
 
@@ -216,7 +227,6 @@
       <div class="narrow center" style="margin-top:56px">
         <blockquote class="tbc">[Client quote]</blockquote>
         <p class="attrib">[Role, sector]</p>
-        <p style="margin-top:24px"><a class="textlink" href="#method">Explore the method</a></p>
       </div>
     </div>
   </section>
@@ -224,49 +234,49 @@
   <!-- 05 The six offers -->
   <section class="section">
     <div class="container">
-      <h2 class="center tbc">[Offers heading]</h2>
-      <div class="grid-3" style="margin-top:40px">
+      <h2 class="tbc">[Offers heading]</h2>
+
+      <h3 class="group-head">For organisations</h3>
+      <div class="grid-3">
         <div class="card offer">
           <div class="img wide">Image</div>
-          <p class="eyebrow">For organisations</p>
           <h3>Buddy programme for teams</h3>
           <p class="tbc">[Short description]</p>
-          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
-          <p class="eyebrow">For organisations</p>
           <h3>Workshops</h3>
           <p>Single sessions on awareness, confidence and better conversations.</p>
-          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
-          <p class="eyebrow">For organisations</p>
           <h3>Keynote and speaking</h3>
           <p>Keynotes and talks on thinking differently, from a coach who has lived it.</p>
-          <a class="btn outline" href="#media">Book a keynote</a>
+          <a class="cardlink" href="#media">Book a keynote →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
-          <p class="eyebrow">For organisations</p>
           <h3>Employer-sponsored individual coaching</h3>
           <p class="tbc">[Short description]</p>
-          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
-          <p class="eyebrow">For organisations</p>
           <h3>Leadership and training for organisations</h3>
           <p>Guidance for leaders on difference, energy and performance.</p>
-          <a class="btn outline" href="#organisations">See how we work with organisations</a>
+          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
         </div>
-        <div class="card offer ind">
-          <div class="img wide">Image</div>
-          <p class="eyebrow">For individuals</p>
+      </div>
+
+      <h3 class="group-head" style="margin-top:72px">For individuals</h3>
+      <div class="card offer split-card">
+        <div class="img wide">Image</div>
+        <div>
           <h3>Private one-to-one coaching</h3>
           <p>One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
-          <a class="btn outline" href="#coaching">Go to the coaching page</a>
+          <a class="cardlink" href="#coaching">Go to the coaching page →</a>
         </div>
       </div>
     </div>
@@ -275,12 +285,12 @@
   <!-- 06 Founder story: text left, image right -->
   <section class="section alt">
     <div class="container founder">
+      <h2 class="founder-name">Michelle Judd</h2>
       <div>
-        <h2>Michelle Judd</h2>
         <p class="eyebrow">The MiNDologist™, transformational coach, speaker and author.</p>
         <p>Michelle spent eighteen years at Accenture, rising to Managing Director in high-pressure, client-facing roles. She was diagnosed with AuDHD late, while raising four neurodivergent sons, and left in 2024 to found MiNDology.</p>
         <blockquote style="font-size:1.35rem">"I call myself The MiNDologist because I stood back, saw the pattern and built the method."</blockquote>
-        <a class="btn" href="#about">Read Michelle's story</a>
+        <a class="btn" href="#about">Read more about Michelle</a>
         <p class="muted" style="margin-top:28px;font-size:16px"><a href="#about">The Successful Outsider®, the book (coming soon)</a> · <a href="#about">Podcast appearances</a> · <a href="#about">I'm Not Broken, I'm Unique</a></p>
       </div>
       <div class="img circle">Photo of Michelle</div>
@@ -305,7 +315,6 @@
         <button type="button" aria-label="Previous quote">‹</button>
         <button type="button" aria-label="Next quote">›</button>
       </div>
-      <p class="center"><a class="btn outline" href="#testimonials">Read more client stories</a></p>
     </div>
   </section>
 
@@ -486,53 +495,6 @@
         <button type="button" aria-label="Previous quote">‹</button>
         <button type="button" aria-label="Next quote">›</button>
       </div>
-    </div>
-  </section>
-</div>
-
-<!-- ===================== METHOD ===================== -->
-<div class="page" id="page-method">
-
-  <section class="section">
-    <div class="container narrow center">
-      <p class="eyebrow">The method</p>
-      <h1>How MiNDology works</h1>
-      <p class="lead">We see what is actually there, get clear on the story underneath, build belief that holds under pressure and turn it into how you show up.</p>
-      <p class="muted">MiNDology is the practice behind everything we do. It is a calm, structured approach that draws on coaching, NLP, hypnotherapy and neuroscience, shaped around how different minds actually work. It helps people see themselves clearly enough to believe in who they already are.</p>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container split">
-      <div class="img wide">Image</div>
-      <div><div class="step-num">1</div><h2>See</h2><p class="lead">Notice the patterns, strengths and stories that have shaped how you see yourself.</p><p class="tbc">[More on this step]</p></div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container split reverse">
-      <div class="img wide">Image</div>
-      <div><div class="step-num">2</div><h2>Clarify</h2><p class="lead">Find the language and structure for how your mind works.</p><p class="tbc">[More on this step]</p></div>
-    </div>
-  </section>
-  <section class="section alt">
-    <div class="container split">
-      <div class="img wide">Image</div>
-      <div><div class="step-num">3</div><h2>Believe</h2><p class="lead">Build self-trust that holds under pressure.</p><p class="tbc">[More on this step]</p></div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container split reverse">
-      <div class="img wide">Image</div>
-      <div><div class="step-num">4</div><h2>Become</h2><p class="lead">Turn it into how you show up, every day.</p><p class="tbc">[More on this step]</p></div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container narrow center">
-      <hr class="rule">
-      <p class="lead">The path is the same whether it is walked alone or with a team. Many approaches teach coping, adjustments and fitting in. MiNDology does the opposite. Not fit in. Stand out. Success on your own terms.</p>
-      <p class="tbc">[How the method applies to individuals and to organisations]</p>
-      <a class="btn tbc" href="#contact" style="color:#fff">[CTA label]</a>
     </div>
   </section>
 </div>
@@ -734,7 +696,6 @@
         <ul>
           <li><a href="#media">Media and Speaking</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="#method">Method</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
           <li class="tbc">[Contact details]</li>
         </ul>
@@ -745,7 +706,7 @@
 </footer>
 
 <script>
-  const pages = ["home","organisations","coaching","method","about","media","testimonials","contact"];
+  const pages = ["home","organisations","coaching","about","media","testimonials","contact"];
   const services = {
     org: ["Workshops (8-part and 4-part series)","Buddy, mentor and training programmes","Employer-sponsored coaching","Leadership support","Keynote and speaking","I don't know yet"],
     ind: ["[Coaching options]","I don't know yet"]
@@ -759,6 +720,7 @@
     if (!pages.includes(id)) id = 'home';
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + id));
+    document.getElementById('tbc-banner').hidden = (id === 'home');
     window.scrollTo(0,0);
   }
   document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', fillServices));
