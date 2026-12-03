@@ -1,5 +1,5 @@
 # CLAUDE.md
-Last updated: 27 September 2026
+Last updated: 3 December 2026
 > Ground rules for this project. Read this at the start of every session.
 > Whenever you edit this file, update the "Last updated:" date above to today's date before saving.
 
@@ -201,6 +201,7 @@ These apply to all output, from the main session and from every agent. Agent fil
 <!-- Set during onboarding. Keep each line short. -->
 Phase: <!-- unset until onboarding starts; then build; iteration after /graduate -->
 Layout: <!-- Mobile only | Mobile-first | Desktop-first | Responsive (set at step 2.4) -->
+Version control: Mode C (Git + GitHub). Remote: https://github.com/norwsn47/MiNDology (private). Default branch: `main`.
 <!-- Add any rules specific to this project below this line -->
 
 <!-- VERSION CONTROL MODE - set this during setup -->
