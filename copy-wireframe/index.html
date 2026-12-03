@@ -6,6 +6,104 @@
 <meta name="robots" content="noindex, nofollow">
 <title>MiNDology</title>
 <style>
+  /* Plain copy-review styling: shows where copy sits, not how the site looks */
+  :root { --ink:#111; --muted:#555; --line:#c8c8c8; --alt:#fff; --img:#fff; --purple:#111;
+          --serif:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+          --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); font-size:17px; line-height:1.6; background:#fff; }
+  h1,h2,h3 { font-family:var(--sans); font-weight:700; line-height:1.25; margin:0 0 12px; }
+  h1 { font-size:1.9rem; } h2 { font-size:1.4rem; } h3 { font-size:1.1rem; margin-bottom:8px; }
+  p { margin:0 0 12px; }
+  a { color:var(--ink); }
+  .container { max-width:960px; margin:0 auto; padding:0 24px; }
+  .narrow { max-width:680px; }
+  .section { padding:40px 0; border-top:1px dashed var(--line); }
+  main .page > .section:first-child { border-top:0; }
+  .section::before { content:attr(data-label); display:block; max-width:960px; margin:0 auto 16px; padding:0 24px; font:12px/1.4 ui-monospace,Menlo,Consolas,monospace; color:#6b6b6b; }
+  .eyebrow { color:var(--muted); font-size:15px; font-weight:600; margin-bottom:8px; }
+  .lead { font-size:1.1rem; }
+  .muted { color:var(--muted); }
+  .tbc { color:#767676; font-style:italic; }
+  .btn, .cardlink, .textlink { display:inline-block; border:1px solid var(--ink); background:#fff; color:var(--ink); padding:5px 12px; font-size:15px; font-weight:400; text-decoration:none; margin:6px 8px 0 0; border-radius:0; font-family:inherit; cursor:pointer; }
+  .img { border:1px solid var(--line); background:#fff; color:var(--muted); font-size:13px; height:90px; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px; margin:0 0 16px; }
+  .img::before { content:"["; } .img::after { content:"]"; }
+  .container.narrow { max-width:960px; } .container.narrow > * { max-width:680px; }
+  .logo-slot { border:1px solid var(--line); height:56px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; }
+  .logo-slot::before { content:"[Client logo]"; }
+  .grid-2, .grid-3, .grid-4, .quote-grid { display:grid; gap:16px; }
+  .grid-2 { grid-template-columns:repeat(2,1fr); }
+  .grid-3 { grid-template-columns:repeat(3,1fr); }
+  .grid-4 { grid-template-columns:repeat(4,1fr); }
+  .quote-grid { grid-template-columns:2fr 1fr 1fr; margin:20px 0 12px; }
+  .split, .founder, .split-card { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:start; }
+  .split.reverse > :first-child, .founder > .img, .split-card > .img { order:2; }
+  .founder-name { grid-column:1 / -1; }
+  .card, .panel, .step-card, .quote-card { border:1px solid var(--line); padding:16px; background:#fff; }
+  .card .img { height:60px; }
+  .step-num { font-weight:700; color:var(--muted); }
+  .stat { font-size:1.4rem; font-weight:700; }
+  blockquote { margin:0 0 8px; font-size:1.05rem; font-style:italic; }
+  .attrib { font-size:14px; color:var(--muted); }
+  .quote-card p.q { font-style:italic; }
+  .carousel-ctrl { display:flex; gap:8px; margin-bottom:8px; }
+  .carousel-ctrl button { border:1px solid var(--line); background:#fff; width:36px; height:36px; font-size:16px; }
+  ul.clean { padding-left:20px; margin:0 0 12px; }
+  .creds { padding-left:20px; }
+  .rule { display:none; }
+  .group-head { font-size:1.15rem; margin:28px 0 12px; }
+  .access { border:1px dashed var(--line); padding:10px 12px; margin-top:12px; font-size:15px; }
+  .tags { list-style:none; padding:0; display:flex; gap:8px; flex-wrap:wrap; }
+  .tags li { border:1px solid var(--line); padding:4px 10px; }
+
+  header.site { border-bottom:1px solid var(--line); }
+  header.site .container { display:flex; align-items:center; gap:24px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+  .topline { display:none; }
+  .logo { font-weight:700; font-size:1.2rem; color:var(--ink); text-decoration:none; }
+  nav { margin-left:auto; }
+  nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px 18px; padding:0; margin:0; font-size:15px; }
+  nav a { color:var(--ink); }
+  nav a.current { font-weight:700; text-decoration:none; }
+  .header-ctas { display:flex; gap:8px; }
+  .header-ctas .btn { margin:0; }
+
+  .tbc-banner { background:#f0f0f0; border-bottom:1px solid var(--line); font-size:15px; padding:10px 0; }
+  .tbc-banner[hidden] { display:none; }
+
+  .page { display:none; } .page.active { display:block; }
+
+  form .field { margin-bottom:16px; }
+  form label.f { display:block; font-weight:600; font-size:15px; margin-bottom:4px; }
+  form input[type=text], form input[type=email], form input[type=tel], form select, form textarea { width:100%; padding:8px; border:1px solid #888; font:inherit; font-size:16px; background:#fff; }
+  .radio-row label { margin-right:20px; }
+
+  footer.site { border-top:1px solid var(--line); padding:32px 0; font-size:15px; }
+  footer.site .container::before { content:"Footer"; display:block; font:12px/1.4 ui-monospace,Menlo,Consolas,monospace; color:#6b6b6b; margin-bottom:12px; }
+  footer.site a { color:var(--ink); }
+  .foot-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
+  .foot-grid ul { list-style:none; padding:0; margin:0; line-height:1.9; }
+  .small { font-size:14px; color:var(--muted); margin-top:24px; }
+
+  @media (max-width:760px) {
+    .grid-2, .grid-3, .grid-4, .quote-grid, .foot-grid { grid-template-columns:1fr; }
+    .split, .founder, .split-card { grid-template-columns:1fr; }
+    .split.reverse > :first-child, .founder > .img, .split-card > .img { order:0; }
+    nav { margin-left:0; }
+  }
+  /* Copy version switch */
+  body[data-voice="neutral"] [data-v]:not([data-v~="neutral"]),
+  body[data-voice="informal"] [data-v]:not([data-v~="informal"]),
+  body[data-voice="business"] [data-v]:not([data-v~="business"]) { display:none !important; }
+  .voice-switch { position:fixed; top:96px; right:16px; z-index:20; background:#fff; border:1px solid #111; padding:8px; display:flex; flex-direction:column; gap:8px; font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#111; box-shadow:0 2px 8px rgba(0,0,0,.12); font-size:14px; }
+  .voice-switch [hidden] { display:none; }
+  .vs-group { display:flex; flex-direction:column; gap:6px; }
+  .vs-group + .vs-group { border-top:1px solid var(--line); padding-top:8px; }
+  .vs-label { font:12px/1.4 ui-monospace,Menlo,Consolas,monospace; color:#555; }
+  .voice-switch button { font:inherit; background:#fff; border:1px solid var(--line); padding:6px 12px; text-align:left; cursor:pointer; min-height:32px; }
+  .voice-switch button[aria-pressed="true"] { background:#111; color:#fff; border-color:#111; }
+  @media (max-width:760px) { .voice-switch { top:auto; bottom:12px; right:12px; flex-direction:row; flex-wrap:wrap; } .vs-group { flex-direction:row; align-items:center; } .vs-group + .vs-group { border-top:0; padding-top:0; } }
+</style>
+<style id="design-style" media="not all">
   :root {
     --purple:#5b2a86;
     --ink:#1c1f33;
@@ -143,9 +241,28 @@
   .founder-name { grid-column:1 / -1; margin-bottom:18px; }
   .tbc-banner { background:var(--ink); color:#fff; font-size:15px; padding:12px 0; }
   .tbc-banner[hidden] { display:none; }
+
+  /* Reset the plain copy-review rules that the designed view does not use */
+  .section { border-top:0; }
+  .section::before, footer.site .container::before { content:none; display:none; }
+  .img::before, .img::after, .logo-slot::before { content:none; }
+  .img { height:auto; justify-content:flex-start; text-align:left; border:0; background:var(--img); }
+  .card .img { height:auto; }
+  .img.circle { justify-content:center; text-align:center; }
+  .logo-slot { border:0; background:var(--img); }
+  .card { border:0; padding:0; background:transparent; }
+  .panel, .step-card { border:0; }
+  .quote-card { border:0; border-top:2px solid var(--purple); }
+  .split-card > .img { order:0; }
+  .rule { display:block; }
+  blockquote, .quote-card p.q { font-style:normal; }
+  .cardlink { border:0; border-bottom:1px solid currentColor; padding:0 0 1px; margin:8px 0 0; background:none; }
+  .textlink { border:0; border-bottom:1px solid currentColor; padding:0; margin:0; background:none; }
+  ul.clean { padding-left:0; }
+  .group-head { margin-bottom:32px; }
 </style>
 </head>
-<body>
+<body data-voice="neutral">
 
 <div class="topline"></div>
 <header class="site">
@@ -161,14 +278,24 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <div class="header-ctas">
-      <a class="btn header-cta" href="#contact">Start a conversation</a>
-      <a class="btn outline header-cta" href="#coaching">Book a free consultation</a>
-    </div>
   </div>
 </header>
 
 <div class="tbc-banner" id="tbc-banner" role="note"><div class="container"><strong>Copy TBC:</strong> to be written. The wording on this page is placeholder.</div></div>
+
+<div class="voice-switch" id="review-panel">
+  <div class="vs-group" id="voice-switch" role="group" aria-label="Copy version">
+    <span class="vs-label">Copy version</span>
+    <button type="button" data-set="neutral" aria-pressed="true">Neutral</button>
+    <button type="button" data-set="informal" aria-pressed="false">Informal</button>
+    <button type="button" data-set="business" aria-pressed="false">Business</button>
+  </div>
+  <div class="vs-group" id="design-switch" role="group" aria-label="Copy only version">
+    <span class="vs-label">Copy only version</span>
+    <button type="button" data-design="off" aria-pressed="true">On</button>
+    <button type="button" data-design="on" aria-pressed="false">Off</button>
+  </div>
+</div>
 
 <main>
 
@@ -176,20 +303,26 @@
 <div class="page" id="page-home">
 
   <!-- 01 Hero -->
-  <section class="section">
+  <section class="section" data-label="Hero">
     <div class="container">
       <div class="img hero-banner" style="margin-top:0">Hero image</div>
       <div class="narrow center">
-        <h1>The Successful Outsider®</h1>
-        <p class="lead">We work with people who think differently, and we show them how to stop fitting in and finally belong.</p>
-        <p class="muted">Some of the most capable people spend years adapting to fit. It can work well, but it takes a lot of energy, and it can leave people feeling they never quite get to be themselves. MiNDology helps people see themselves clearly enough to believe in who they already are, and to use the way they think, on purpose, as their advantage.</p>
-        <a class="btn" href="#contact">Book a call</a>
+        <h1 data-v="neutral business">The Successful Outsider®</h1>
+        <h1 data-v="informal">Hello, I'm Michelle</h1>
+        <p class="lead" data-v="neutral business">We work with people who think differently, and we show them how to stop fitting in and finally belong.</p>
+        <p class="lead" data-v="informal">I work with people who think differently, and I show them how to stop fitting in and finally belong.</p>
+        <p class="muted" data-v="neutral">Some of the most capable people spend years adapting to fit. It can work well, but it takes a lot of energy, and it can leave people feeling they never quite get to be themselves. MiNDology helps people see themselves clearly enough to believe in who they already are, and to use the way they think, on purpose, as their advantage.</p>
+        <p class="muted" data-v="informal">If you have spent years working hard to fit in, I know how tiring that is, because I did it myself. It can work, but it takes a lot of energy, and it can leave you feeling you never quite get to be yourself. MiNDology is how I help people see themselves clearly, believe in who they already are, and use the way they think, on purpose, as their advantage.</p>
+        <p class="muted" data-v="business">Capable people often spend years adapting to work that is not set up around how they think, and the energy that takes is not available for the work itself. MiNDology helps people see themselves clearly, believe in who they already are, and use the way they think, on purpose, as their advantage.</p>
+        <a class="btn" href="#contact" data-v="neutral">Book a call</a>
+        <a class="btn" href="#contact" data-v="informal">Book a call with me</a>
+        <a class="btn" href="#contact" data-v="business">Talk to us about your team</a>
       </div>
     </div>
   </section>
 
   <!-- 02 Credibility line -->
-  <section class="section tight alt">
+  <section class="section tight alt" data-label="Credibility line">
     <div class="container grid-3 center">
       <div><div class="stat">Over 300</div><p class="muted">clients</p></div>
       <div><div class="stat tbc">[Rating]</div><p class="tbc">[Average client rating]</p></div>
@@ -198,41 +331,51 @@
   </section>
 
   <!-- 03 Who it is for -->
-  <section class="section">
+  <section class="section" data-label="Who it is for">
     <div class="container narrow center">
       <h2>Who this is for</h2>
-      <p class="lead">MiNDology was developed with neurodivergence in mind, and it works for anyone who has always felt like an outsider. You do not need a diagnosis or a label.</p>
+      <p class="lead" data-v="neutral">MiNDology was developed with neurodivergence in mind, and it works for anyone who has always felt like an outsider. You do not need a diagnosis or a label.</p>
+      <p class="lead" data-v="informal">I built MiNDology with neurodivergence in mind, because that's where I come from. You don't need a diagnosis or a label to get something from it. If you've always felt like an outsider, this is for you.</p>
+      <p class="lead" data-v="business">MiNDology was developed with neurodivergence in mind and is useful to anyone who has felt like an outsider at work. No diagnosis is needed.</p>
       <ul class="clean" style="text-align:left;margin:32px 0">
-        <li>ADHD, autism and dyslexia, and other neurodivergent minds.</li>
-        <li>For neurodivergent professionals, and for the colleagues and friends alongside them.</li>
+        <li data-v="neutral">ADHD, autism and dyslexia, and other neurodivergent minds.</li>
+        <li data-v="informal business">ADHD, autism, dyslexia and other neurodivergent minds.</li>
+        <li data-v="neutral">For neurodivergent professionals, and for the colleagues and friends alongside them.</li>
+        <li data-v="informal">If you work or live alongside someone who thinks differently, you're welcome here.</li>
+        <li data-v="business">For neurodivergent professionals, and the managers and colleagues who work alongside them.</li>
       </ul>
-      <h3>How can we help?</h3>
-      <p>Whether you are looking for yourself or for the people you work with, a call is the easiest place to start.</p>
+      <h3 data-v="neutral business">How can we help?</h3>
+      <h3 data-v="informal">How can I help?</h3>
+      <p data-v="neutral">Whether you are looking for yourself or for the people you work with, a call is the easiest place to start.</p>
+      <p data-v="informal">Whether you're looking for yourself or for the people you work with, a conversation with me is the easiest place to start.</p>
+      <p data-v="business">Whether you are looking for yourself or for your people, a short call is the simplest place to start.</p>
     </div>
   </section>
 
   <!-- 04 Method summary (artboard places it above the offers) -->
-  <section class="section alt">
+  <section class="section alt" data-label="Method summary">
     <div class="container">
       <div class="center narrow">
         <h2>How the change happens</h2>
-        <p class="lead">The path is the same whether it is walked alone or with a team.</p>
+        <p class="lead" data-v="neutral">The path is the same whether it is walked alone or with a team.</p>
+        <p class="lead" data-v="informal">The path is the same whether you walk it alone or with your team.</p>
+        <p class="lead" data-v="business">The method is the same for an individual or a team.</p>
       </div>
       <div class="grid-4" style="margin-top:48px">
-        <div class="step-card"><div class="step-num">1</div><h3>See</h3><p>Notice the patterns, strengths and stories that have shaped how you see yourself.</p></div>
-        <div class="step-card"><div class="step-num">2</div><h3>Clarify</h3><p>Find the language and structure for how your mind works.</p></div>
-        <div class="step-card"><div class="step-num">3</div><h3>Believe</h3><p>Build self-trust that holds under pressure.</p></div>
-        <div class="step-card"><div class="step-num">4</div><h3>Become</h3><p>Turn it into how you show up, every day.</p></div>
+        <div class="step-card"><div class="step-num">1</div><h3>See</h3><p data-v="neutral">Notice the patterns, strengths and stories that have shaped how you see yourself.</p><p data-v="informal">Notice the patterns, strengths and stories behind how you see yourself.</p><p data-v="business">Identify the patterns, strengths and stories that shape how people see themselves.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Clarify</h3><p data-v="neutral">Find the language and structure for how your mind works.</p><p data-v="informal">Find the words and the structure for how your mind works.</p><p data-v="business">Develop the language and structure to describe how each mind works.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Believe</h3><p data-v="neutral business">Build self-trust that holds under pressure.</p><p data-v="informal">Build self-trust that holds when the pressure's on.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Become</h3><p data-v="neutral informal">Turn it into how you show up, every day.</p><p data-v="business">Turn that clarity into consistent behaviour at work.</p></div>
       </div>
       <div class="narrow center" style="margin-top:56px">
-        <blockquote class="tbc">[Client quote]</blockquote>
-        <p class="attrib">[Role, sector]</p>
+        <blockquote>"I felt so very seen."</blockquote>
+        <p class="attrib">Data Scientist, Professional Services</p>
       </div>
     </div>
   </section>
 
   <!-- 05 The six offers -->
-  <section class="section">
+  <section class="section" data-label="Offers">
     <div class="container">
       <h2 class="tbc">[Offers heading]</h2>
 
@@ -242,31 +385,31 @@
           <div class="img wide">Image</div>
           <h3>Buddy programme for teams</h3>
           <p class="tbc">[Short description]</p>
-          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
+          <a class="cardlink" href="#organisations" data-v="neutral business">See how we work with organisations →</a><a class="cardlink" href="#organisations" data-v="informal">See how I work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
           <h3>Workshops</h3>
           <p>Single sessions on awareness, confidence and better conversations.</p>
-          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
+          <a class="cardlink" href="#organisations" data-v="neutral business">See how we work with organisations →</a><a class="cardlink" href="#organisations" data-v="informal">See how I work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
           <h3>Keynote and speaking</h3>
-          <p>Keynotes and talks on thinking differently, from a coach who has lived it.</p>
+          <p data-v="neutral">Keynotes and talks on thinking differently, from a coach who has lived it.</p><p data-v="informal">Keynotes and talks on thinking differently, from someone who has lived it.</p><p data-v="business">Keynotes and talks on thinking differently, and on getting the best from every mind.</p>
           <a class="cardlink" href="#media">Book a keynote →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
           <h3>Employer-sponsored individual coaching</h3>
           <p class="tbc">[Short description]</p>
-          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
+          <a class="cardlink" href="#organisations" data-v="neutral business">See how we work with organisations →</a><a class="cardlink" href="#organisations" data-v="informal">See how I work with organisations →</a>
         </div>
         <div class="card offer">
           <div class="img wide">Image</div>
           <h3>Leadership and training for organisations</h3>
           <p>Guidance for leaders on difference, energy and performance.</p>
-          <a class="cardlink" href="#organisations">See how we work with organisations →</a>
+          <a class="cardlink" href="#organisations" data-v="neutral business">See how we work with organisations →</a><a class="cardlink" href="#organisations" data-v="informal">See how I work with organisations →</a>
         </div>
       </div>
 
@@ -275,7 +418,9 @@
         <div class="img wide">Image</div>
         <div>
           <h3>Private one-to-one coaching</h3>
-          <p>One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+          <p data-v="neutral">One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+          <p data-v="informal">One to one with me. It's built around neurodivergent minds, and it's open to anyone who has always felt like an outsider. No diagnosis needed, and no label required.</p>
+          <p data-v="business">One to one coaching built around neurodivergent minds, and open to anyone who has always felt like an outsider. No diagnosis or label required.</p>
           <a class="cardlink" href="#coaching">Go to the coaching page →</a>
         </div>
       </div>
@@ -283,14 +428,20 @@
   </section>
 
   <!-- 06 Founder story: text left, image right -->
-  <section class="section alt">
+  <section class="section alt" data-label="Founder story">
     <div class="container founder">
-      <h2 class="founder-name">Michelle Judd</h2>
+      <h2 class="founder-name" data-v="neutral business">Michelle Judd</h2>
+      <h2 class="founder-name" data-v="informal">Hi, I'm Michelle.</h2>
       <div>
-        <p class="eyebrow">The MiNDologist™, transformational coach, speaker and author.</p>
-        <p>Michelle spent eighteen years at Accenture, rising to Managing Director in high-pressure, client-facing roles. She was diagnosed with AuDHD late, while raising four neurodivergent sons, and left in 2024 to found MiNDology.</p>
-        <blockquote style="font-size:1.35rem">"I call myself The MiNDologist because I stood back, saw the pattern and built the method."</blockquote>
-        <a class="btn" href="#about">Read more about Michelle</a>
+        <p class="eyebrow" data-v="neutral">The MiNDologist™, transformational coach, speaker and author.</p>
+        <p class="eyebrow" data-v="business">Founder, MiNDology™.</p>
+        <p data-v="neutral">Michelle spent eighteen years at Accenture, rising to Managing Director in high-pressure, client-facing roles. She was diagnosed with AuDHD late, while raising four neurodivergent sons, and left in 2024 to found MiNDology.</p>
+        <p data-v="informal">I spent eighteen years at Accenture, rising to Managing Director. I was good at it, and I was quietly carrying every outsider thought there is. I was diagnosed with AuDHD late, while raising four neurodivergent sons. In 2024 I left to build MiNDology, so I could help other people reach the change that transformed my own life.</p>
+        <p data-v="business">Michelle is a transformational coach, speaker and author. After eighteen years at Accenture, rising to Managing Director, she helps neurodivergent professionals and the organisations that employ them use the way they think as an advantage. ICF Professional Certified Coach.</p>
+        <blockquote style="font-size:1.35rem" data-v="neutral">"I call myself The MiNDologist because I stood back, saw the pattern and built the method."</blockquote>
+        <p data-v="informal">I call myself The MiNDologist because I stood back, saw the pattern and built the method.</p>
+        <a class="btn" href="#about" data-v="neutral business">Read more about Michelle</a>
+        <a class="btn" href="#about" data-v="informal">Read more about me</a>
         <p class="muted" style="margin-top:28px;font-size:16px"><a href="#about">The Successful Outsider®, the book (coming soon)</a> · <a href="#about">Podcast appearances</a> · <a href="#about">I'm Not Broken, I'm Unique</a></p>
       </div>
       <div class="img circle">Photo of Michelle</div>
@@ -298,9 +449,11 @@
   </section>
 
   <!-- 07 Testimonials: figures, then a quote carousel -->
-  <section class="section">
+  <section class="section" data-label="Testimonials">
     <div class="container">
-      <h2 class="center">Words from people who felt seen</h2>
+      <h2 class="center" data-v="neutral informal">Words from people who felt seen</h2>
+      <p data-v="informal">Don't just take my word for it.</p>
+      <h2 class="center" data-v="business">What clients say</h2>
       <div class="grid-3 center" style="margin-top:32px">
         <div><div class="stat">96%</div><p class="muted">would recommend <span class="tbc">[to confirm]</span></p></div>
         <div><div class="stat">80%</div><p class="muted">rated workshops 4 or 5 stars <span class="tbc">[to confirm]</span></p></div>
@@ -308,7 +461,7 @@
       </div>
       <div class="quote-grid">
         <div class="quote-card feature"><p class="q tbc">[Client quote, selected for HR and I&amp;D buyers]</p><p class="attrib">[Role, sector]</p></div>
-        <div class="quote-card"><p class="q tbc">[Client quote]</p><p class="attrib">[Role, sector]</p></div>
+        <div class="quote-card"><p class="q">"It's like the little voice inside my head is finally being kinder."</p><p class="attrib">Client</p></div>
         <div class="quote-card"><p class="q tbc">[Client quote]</p><p class="attrib">[Role, sector]</p></div>
       </div>
       <div class="carousel-ctrl">
@@ -319,7 +472,7 @@
   </section>
 
   <!-- 08 Next step -->
-  <section class="section alt">
+  <section class="section alt" data-label="Next step">
     <div class="container narrow center">
       <hr class="rule">
       <h2 class="tbc">[Closing line]</h2>
@@ -332,7 +485,7 @@
 <div class="page" id="page-organisations">
 
   <!-- 01 Hero: image, then headline -->
-  <section class="section">
+  <section class="section" data-label="Hero">
     <div class="container">
       <div class="img hero-banner" style="margin-top:0">Hero image</div>
       <div class="narrow">
@@ -347,7 +500,7 @@
   </section>
 
   <!-- 02 Statistics strip -->
-  <section class="section tight alt">
+  <section class="section tight alt" data-label="Statistics">
     <div class="container grid-3 center">
       <div><div class="stat tbc">[Number]</div><p class="tbc">[Label and source]</p></div>
       <div><div class="stat tbc">[Number]</div><p class="tbc">[Label and source]</p></div>
@@ -356,7 +509,7 @@
   </section>
 
   <!-- 02b Who we have worked with before -->
-  <section class="section tight">
+  <section class="section tight" data-label="Who we have worked with">
     <div class="container">
       <h2 class="center tbc" style="font-size:1.5rem">[Who we have worked with heading]</h2>
       <div class="grid-3" style="margin-top:24px">
@@ -366,7 +519,7 @@
   </section>
 
   <!-- 03 Themes -->
-  <section class="section alt">
+  <section class="section alt" data-label="Themes">
     <div class="container">
       <h2 class="center tbc">[Themes heading]</h2>
       <p class="center tbc">[Intro]</p>
@@ -382,7 +535,7 @@
   </section>
 
   <!-- 04 How to work together -->
-  <section class="section">
+  <section class="section" data-label="How to work together">
     <div class="container">
       <h2 class="center tbc">[How to work together heading]</h2>
       <p class="center">Pick the format that fits your organisation.</p>
@@ -403,7 +556,7 @@
 <div class="page" id="page-coaching">
 
   <!-- 01 Hero: image, then headline -->
-  <section class="section">
+  <section class="section" data-label="Hero">
     <div class="container">
       <div class="img hero-banner" style="margin-top:0">Hero image</div>
       <div class="narrow">
@@ -416,7 +569,7 @@
   </section>
 
   <!-- 02 Who it is for: two groups, one person -->
-  <section class="section alt">
+  <section class="section alt" data-label="Who it is for">
     <div class="container">
       <div class="narrow center">
         <h2 class="tbc">[Who it is for heading]</h2>
@@ -444,7 +597,7 @@
   </section>
 
   <!-- 03 Method -->
-  <section class="section">
+  <section class="section" data-label="Method">
     <div class="container">
       <h2 class="center tbc">[Method heading]</h2>
       <div class="grid-4" style="margin-top:40px">
@@ -457,7 +610,7 @@
   </section>
 
   <!-- 04 How we work: session formats -->
-  <section class="section alt">
+  <section class="section alt" data-label="Session formats">
     <div class="container">
       <div class="narrow center">
         <h2 class="tbc">[Sessions heading]</h2>
@@ -478,7 +631,7 @@
   </section>
 
   <!-- 05 Testimonials: individual clients, carousel -->
-  <section class="section">
+  <section class="section" data-label="Testimonials">
     <div class="container">
       <div class="quote-grid" style="margin-top:0">
         <div class="quote-card feature">
@@ -503,7 +656,7 @@
 <div class="page" id="page-about">
 
   <!-- 01 Intro and story: name leads, image below -->
-  <section class="section">
+  <section class="section" data-label="Intro and story">
     <div class="container">
       <div class="narrow">
         <h1>Michelle Judd</h1>
@@ -518,7 +671,7 @@
   </section>
 
   <!-- 02 Credentials -->
-  <section class="section alt">
+  <section class="section alt" data-label="Credentials">
     <div class="container">
       <h2 class="center tbc">[Credentials heading]</h2>
       <div class="grid-3" style="margin-top:40px">
@@ -534,7 +687,7 @@
   </section>
 
   <!-- 03 Other work -->
-  <section class="section">
+  <section class="section" data-label="Other work">
     <div class="container narrow">
       <h2 class="center tbc">[Other work heading]</h2>
       <ul class="clean" style="margin-top:32px">
@@ -546,7 +699,7 @@
   </section>
 
   <!-- 04 Contact -->
-  <section class="section alt">
+  <section class="section alt" data-label="Contact">
     <div class="container narrow center">
       <hr class="rule">
       <h2 class="tbc">[Closing line]</h2>
@@ -558,7 +711,7 @@
 <!-- ===================== MEDIA ===================== -->
 <div class="page" id="page-media">
 
-  <section class="section">
+  <section class="section" data-label="Hero">
     <div class="container split reverse">
       <div class="img hero-img">Photo of Michelle speaking</div>
       <div>
@@ -570,7 +723,7 @@
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" data-label="Talks">
     <div class="container">
       <div class="narrow center">
         <h2 class="tbc">[Talks heading]</h2>
@@ -588,7 +741,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-label="Podcast">
     <div class="container split reverse">
       <div class="img wide">Podcast image</div>
       <div>
@@ -600,7 +753,7 @@
   </section>
 
 
-  <section class="section alt">
+  <section class="section alt" data-label="Closing call to action">
     <div class="container narrow center">
       <hr class="rule">
       <h2>Let's keep the conversation going.</h2>
@@ -612,14 +765,14 @@
 <!-- ===================== TESTIMONIALS ===================== -->
 <div class="page" id="page-testimonials">
 
-  <section class="section">
+  <section class="section" data-label="Headline and intro">
     <div class="container narrow center">
       <h1 class="tbc">[Testimonials headline]</h1>
       <p class="lead tbc">[Intro]</p>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" data-label="For organisations">
     <div class="container">
       <h2>For organisations</h2>
       <div class="grid-3" style="margin-top:32px">
@@ -630,7 +783,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-label="For individuals">
     <div class="container">
       <h2>For individuals</h2>
       <p class="eyebrow" style="margin-top:32px">Belonging and thinking differently</p>
@@ -651,7 +804,7 @@
 <!-- ===================== CONTACT ===================== -->
 <div class="page" id="page-contact">
 
-  <section class="section">
+  <section class="section" data-label="Intro and enquiry form">
     <div class="container narrow">
       <h1>Get in touch</h1>
       <p class="lead">Tell Michelle what you're looking for, and she'll point you to the next step.</p>
@@ -721,9 +874,20 @@
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + id));
     document.getElementById('tbc-banner').hidden = (id === 'home');
+    document.getElementById('voice-switch').hidden = (id !== 'home');
     window.scrollTo(0,0);
   }
   document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', fillServices));
+  function setVoice(v) {
+    document.body.dataset.voice = v;
+    document.querySelectorAll('#voice-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v));
+  }
+  document.querySelectorAll('#voice-switch button').forEach(b => b.addEventListener('click', () => setVoice(b.dataset.set)));
+  function setDesign(on) {
+    document.getElementById('design-style').media = on ? 'all' : 'not all';
+    document.querySelectorAll('#design-switch button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.design === 'on') === on));
+  }
+  document.querySelectorAll('#design-switch button').forEach(b => b.addEventListener('click', () => setDesign(b.dataset.design === 'on')));
   window.addEventListener('hashchange', show);
   fillServices();
   show();
